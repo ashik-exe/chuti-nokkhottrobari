@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Color Palette */
+    --color-forest: #183B2C;
+    --color-pine: #315C46;
+    --color-ivory: #F7F5EF;
+    --color-sand: #DCCFB9;
+    --color-sand-light: #EFE7DA;
+    --color-gold: #B69A66;
+    --color-gold-dark: #9A7F4E;
+    --color-charcoal: #242923;
+    --color-soft-grey: #777D75;
+
+    /* Typography Scale */
+    --font-display-en: 'Cormorant Garamond', Garamond, Georgia, serif;
+    --font-body-en: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-display-bn: 'Noto Serif Bengali', serif;
+    --font-body-bn: 'Hind Siliguri', sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+  }
+
+  body {
+    font-family: var(--font-body-en);
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Bengali Typography System */
+  :lang(bn) {
+    font-family: var(--font-body-bn);
+    line-height: 1.7;
+  }
+
+  :lang(bn) h1,
+  :lang(bn) h2,
+  :lang(bn) h3,
+  :lang(bn) h4,
+  :lang(bn) .font-display {
+    font-family: var(--font-display-bn);
+    letter-spacing: normal;
+    line-height: 1.35;
+  }
+
+  /* Custom Clean Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F7F5EF;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #DCCFB9;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #B69A66;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Focus ring for accessibility */
+  .focus-ring {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-muted-gold focus-visible:ring-offset-2;
+  }
+}
