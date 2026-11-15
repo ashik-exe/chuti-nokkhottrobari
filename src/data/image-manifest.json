@@ -695,27 +695,27 @@
         {
           "w": 480,
           "src": "/images/opt/hero-water-cottages-opt-480.webp",
-          "bytes": 41812
+          "bytes": 39532
         },
         {
           "w": 768,
           "src": "/images/opt/hero-water-cottages-opt-768.webp",
-          "bytes": 95958
+          "bytes": 91684
         },
         {
           "w": 1100,
           "src": "/images/opt/hero-water-cottages-opt-1100.webp",
-          "bytes": 177434
+          "bytes": 171314
         },
         {
           "w": 1600,
           "src": "/images/opt/hero-water-cottages-opt-1600.webp",
-          "bytes": 334544
+          "bytes": 320834
         },
         {
           "w": 2000,
           "src": "/images/opt/hero-water-cottages-opt-2000.webp",
-          "bytes": 488312
+          "bytes": 461788
         }
       ]
     },
@@ -730,58 +730,58 @@
         {
           "w": 480,
           "src": "/images/opt/hero-water-cottages-480.avif",
-          "bytes": 41389
+          "bytes": 55221
         },
         {
           "w": 768,
           "src": "/images/opt/hero-water-cottages-768.avif",
-          "bytes": 96443
+          "bytes": 129983
         },
         {
           "w": 1100,
           "src": "/images/opt/hero-water-cottages-1100.avif",
-          "bytes": 171953
+          "bytes": 235133
         },
         {
           "w": 1600,
           "src": "/images/opt/hero-water-cottages-1600.avif",
-          "bytes": 288015
+          "bytes": 405829
         },
         {
           "w": 2000,
           "src": "/images/opt/hero-water-cottages-2000.avif",
-          "bytes": 383486
+          "bytes": 548924
         }
       ],
       "webp": [
         {
           "w": 480,
           "src": "/images/opt/hero-water-cottages-480.webp",
-          "bytes": 41888
+          "bytes": 53738
         },
         {
           "w": 768,
           "src": "/images/opt/hero-water-cottages-768.webp",
-          "bytes": 95358
+          "bytes": 123112
         },
         {
           "w": 1100,
           "src": "/images/opt/hero-water-cottages-1100.webp",
-          "bytes": 172238
+          "bytes": 230978
         },
         {
           "w": 1600,
           "src": "/images/opt/hero-water-cottages-1600.webp",
-          "bytes": 310448
+          "bytes": 419114
         },
         {
           "w": 2000,
           "src": "/images/opt/hero-water-cottages-2000.webp",
-          "bytes": 436236
+          "bytes": 616910
         }
       ]
     },
-    "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAwBACdASoYABAAPwlurk+rpiQiMAgBcCEJYwC/P3gN0APX6gVbwOTRTOAA/Zv9y+kraeI+Lk9Gm6fc/hTWDHxxJmbL5dYmTONLaLSMKT73ZH22bfp0nhiRBenj9QyLN20ku3AYPgVVtd/BMh3k4FovAraHZnpjP7M7vhsyZm3vjr3D+H3lLaIDhFGrqGSsaAA="
+    "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAwBACdASoYABAAPwlurk+rpiQiMAgBcCEJQAJ4BSABnU0S8y7WjbEEVAAA9jS/MY+nd5waMRKsZqMw9Q0mhqHTH/J6tsJwJ0mpcIpvZWSrz0dbFjbf5Ia74Cs0HVAzF66p2fSYRnoF0kr9VZmfmmeVuba/suqNV1AeSrJQ9UdYWRboAYR56O5NAAA="
   },
   "lake-walkway-cottages": {
     "key": "lake-walkway-cottages",

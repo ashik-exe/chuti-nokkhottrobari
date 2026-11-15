@@ -1,14 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Compass,
-  MapPin,
-  Phone,
-  Quote,
-  Star,
-} from 'lucide-react';
+import { ArrowUpRight, Compass, Phone, Quote } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext.tsx';
 import { useTheme } from '../context/ThemeContext.tsx';
 import { Picture } from '../components/ui/Picture.tsx';
@@ -60,7 +52,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onOpenEnquiry, onOpenEnq
   return (
     <div>
       {/* ---------------------------------------------------------------- Hero */}
-      <section className="relative isolate flex min-h-[94svh] flex-col justify-end overflow-hidden pb-10 pt-32 md:pb-14">
+      <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden">
         <Picture
           src="/images/resort/hero-water-cottages.jpg"
           alt={t.hero.title}
@@ -69,20 +61,21 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onOpenEnquiry, onOpenEnq
           fill
           focus="center 46%"
           className="-z-10 h-full w-full"
-          imgClassName="scale-[1.02]"
+          imgClassName="scale-[1.01]"
         />
-        <div className="hero-veil absolute inset-0 -z-10" aria-hidden />
-        <div className="sun-rays absolute inset-0 -z-10" aria-hidden />
+        {/* One directional scrim, only where the type sits. */}
+        <div className="hero-scrim absolute inset-0 -z-10" aria-hidden />
+        <div className="sun-rays absolute inset-0 -z-10 opacity-80" aria-hidden />
 
         {/* At night the top of the frame becomes open sky, so the constellation reads. */}
         <motion.div
           aria-hidden
-          className="absolute inset-x-0 top-0 -z-10 h-[64%]"
+          className="absolute inset-x-0 top-0 -z-10 h-[58%]"
           animate={{ opacity: isNight ? 1 : 0 }}
           transition={{ duration: 0.9, ease: 'easeOut' }}
           style={{
             background:
-              'linear-gradient(to bottom, #05070f 0%, rgba(5,7,15,0.9) 34%, rgba(5,7,15,0.45) 66%, transparent 100%)',
+              'linear-gradient(to bottom, #05070f 0%, rgba(5,7,15,0.86) 32%, rgba(5,7,15,0.38) 64%, transparent 100%)',
           }}
         />
 
@@ -130,20 +123,20 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onOpenEnquiry, onOpenEnq
           ))}
         </motion.div>
 
-        <div className="mx-auto w-full max-w-[1400px] px-5 md:px-8">
-          <div className="grid items-end gap-10 lg:grid-cols-[1.35fr_0.65fr]">
-            <div>
+        {/* Hero frame: type centred, dock pinned inside the same viewport. */}
+        <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-5 pb-5 pt-[82px] md:px-8 md:pb-8 md:pt-[92px]">
+          <div className="flex flex-1 items-center py-4 md:py-6">
+            <div className="max-w-[42rem]">
               <motion.p
                 initial={reduce ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.1 }}
-                className="mb-5 flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-[#f3ca86]"
+                transition={{ duration: 0.6, delay: 0.08 }}
+                className="hero-eyebrow"
               >
-                <MapPin className="h-3 w-3" />
-                {t.hero.eyebrow}
+                {t.hero.eyebrowShort}
               </motion.p>
 
-              <h1 className="display text-[clamp(2.6rem,7.4vw,5.9rem)] text-[#fdf8ee]">
+              <h1 className="display hero-type mt-5 text-[clamp(2.7rem,6.4vw,5.5rem)] leading-[0.94] text-[#fdf8ee]">
                 {lines.map((line, i) => (
                   <span key={line} className="clip-title">
                     <motion.span
@@ -152,7 +145,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onOpenEnquiry, onOpenEnq
                       animate={{ y: 0 }}
                       transition={{
                         duration: 0.95,
-                        delay: 0.12 + i * 0.1,
+                        delay: 0.1 + i * 0.09,
                         ease: [0.22, 1, 0.36, 1],
                       }}
                     >
@@ -165,89 +158,35 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onOpenEnquiry, onOpenEnq
               <motion.p
                 initial={reduce ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.42 }}
-                className="mt-6 max-w-lg text-[0.95rem] leading-relaxed text-[#e7dfd0]/85 text-pretty"
+                transition={{ duration: 0.7, delay: 0.4 }}
+                className="hero-type mt-6 max-w-[31ch] text-[1rem] leading-[1.55] text-[#f4ecdd] text-pretty md:text-[1.08rem]"
               >
-                {t.hero.lede}
+                {t.hero.sub}
               </motion.p>
 
               <motion.div
                 initial={reduce ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.52 }}
-                className="mt-7 flex flex-wrap items-center gap-3"
+                transition={{ duration: 0.7, delay: 0.5 }}
+                className="mt-9"
               >
                 <MagneticButton
                   size="lg"
-                  onClick={() => enquire('stay')}
+                  onClick={() => onNavigate('stay')}
                   icon={<ArrowUpRight className="h-4 w-4" />}
                 >
-                  {t.hero.ctaPrimary}
+                  {t.hero.ctaStays}
                 </MagneticButton>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('stay')}
-                  className="group inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-5 py-3 text-[0.85rem] font-semibold text-[#fdf8ee] backdrop-blur-md transition-colors duration-300 hover:border-[#f3ca86]/60 hover:bg-white/10"
-                >
-                  {t.hero.ctaSecondary}
-                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </button>
-                <span className="ml-1 hidden items-center gap-1.5 text-[0.68rem] text-[#e7dfd0]/60 sm:flex">
-                  <Phone className="h-3 w-3" />
-                  {t.hero.note}
-                </span>
               </motion.div>
             </div>
-
-            {/* Rate chip — a physical ticket, not a floating badge */}
-            <motion.div
-              initial={reduce ? false : { opacity: 0, y: 24, rotate: -1.5 }}
-              animate={{ opacity: 1, y: 0, rotate: -1.5 }}
-              transition={{ duration: 0.8, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="hidden justify-self-end lg:block"
-            >
-              <div className="w-[232px] rounded-2xl border border-white/25 bg-[#0b1021]/45 p-4 backdrop-blur-xl">
-                <p className="text-[0.55rem] font-semibold uppercase tracking-[0.2em] text-[#f3ca86]">
-                  {t.hero.chipLabel}
-                </p>
-                <p className="mt-1.5 font-display text-[2rem] leading-none text-white">
-                  {t.hero.chipValue}
-                </p>
-                <p className="mt-1.5 text-[0.7rem] text-white/65">{t.hero.chipNote}</p>
-                <button
-                  type="button"
-                  onClick={() => enquire('stay')}
-                  className="mt-3 flex w-full items-center justify-between rounded-lg border-t border-white/20 pt-2.5 text-[0.68rem] font-semibold text-white/85 transition-colors hover:text-[#f3ca86]"
-                >
-                  {t.quickBar.submit}
-                  <ArrowUpRight className="h-3 w-3" />
-                </button>
-              </div>
-            </motion.div>
           </div>
 
-          {/* Badges + scroll cue */}
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-4">
-            <div className="flex flex-wrap gap-x-5 gap-y-1.5">
-              {t.hero.badges.map((badge) => (
-                <span key={badge} className="flex items-center gap-1.5 text-[0.66rem] text-[#e7dfd0]/65">
-                  <Star className="h-2.5 w-2.5 text-[#f3ca86]" fill="currentColor" />
-                  {badge}
-                </span>
-              ))}
-            </div>
-            <span className="hidden items-center gap-2 text-[0.6rem] uppercase tracking-[0.2em] text-[#e7dfd0]/45 md:flex">
-              {t.hero.scrollHint}
-              <ArrowDown className="h-3 w-3 animate-drift" />
-            </span>
+          {/* Booking dock — part of the hero frame, not a sticker on the photo. */}
+          <div className="mt-auto">
+            <QuickBar onEnquire={enquire} />
           </div>
         </div>
       </section>
-
-      {/* ----------------------------------------------------------- Quick bar */}
-      <div className="relative z-20 mx-auto -mt-2 w-full max-w-[1400px] px-5 pb-14 md:px-8">
-        <QuickBar onEnquire={enquire} />
-      </div>
 
       {/* ------------------------------------------------------------ Marquee */}
       <div className="border-y border-line bg-paper-2/50">

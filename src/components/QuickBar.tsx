@@ -31,8 +31,18 @@ export const QuickBar: React.FC<Props> = ({ onEnquire }) => {
   const intent: EnquiryIntent = tab === 'night' ? 'stay' : tab === 'day' ? 'dayOut' : 'conference';
 
   return (
-    <div className="relative z-20 mx-auto w-full max-w-4xl">
-      <div className="overflow-hidden rounded-[1.35rem] border border-line bg-[color:color-mix(in_srgb,var(--paper)_86%,transparent)] shadow-card backdrop-blur-xl">
+    <div className="relative z-20 mx-auto w-full max-w-[46rem]">
+      {/* Phones get one clean action — no half-filled form squeezed into 375px. */}
+      <button
+        type="button"
+        onClick={() => onEnquire('stay')}
+        className="flex w-full items-center justify-center gap-2.5 rounded-full border border-white/20 bg-[#0b1021]/78 px-6 py-4 text-[0.95rem] font-semibold text-[#fdf8ee] backdrop-blur-xl transition-colors duration-300 active:bg-[#0b1021]/90 md:hidden"
+      >
+        {t.nav.reserve}
+        <ArrowRight className="h-4 w-4 text-[#f3ca86]" />
+      </button>
+
+      <div className="hidden overflow-hidden rounded-[1.4rem] border border-line bg-[color:color-mix(in_srgb,var(--paper)_82%,transparent)] shadow-card backdrop-blur-xl md:block">
         <div className="flex border-b border-line">
           {tabs.map((item) => (
             <button
@@ -44,7 +54,7 @@ export const QuickBar: React.FC<Props> = ({ onEnquire }) => {
               }}
               aria-pressed={tab === item.id}
               className={clsx(
-                'relative flex-1 py-3 text-[0.78rem] font-semibold transition-colors duration-300',
+                'relative flex-1 py-3.5 text-[0.78rem] font-semibold transition-colors duration-300',
                 tab === item.id ? 'text-ink' : 'text-ink-faint hover:text-ink-soft',
               )}
             >
@@ -60,7 +70,7 @@ export const QuickBar: React.FC<Props> = ({ onEnquire }) => {
           ))}
         </div>
 
-        <div className="grid gap-2 p-3 sm:grid-cols-[1.3fr_0.8fr_0.8fr_auto] sm:items-end sm:gap-3">
+        <div className="grid gap-2 p-4 sm:grid-cols-[1.3fr_0.8fr_0.8fr_auto] sm:items-end sm:gap-4">
           <label className="block">
             <span className="mb-1 flex items-center gap-1.5 px-1 text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-ink-faint">
               <CalendarDays className="h-3 w-3" />

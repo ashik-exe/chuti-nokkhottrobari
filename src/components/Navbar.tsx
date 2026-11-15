@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
-import { Menu, Phone, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { clsx } from 'clsx';
 import { useLanguage } from '../context/LanguageContext.tsx';
 import { ThemeToggle } from './ui/ThemeToggle.tsx';
@@ -8,6 +8,8 @@ import { MagneticButton } from './ui/MagneticButton.tsx';
 
 const PAGES = ['home', 'stay', 'experiences', 'gallery', 'visit'] as const;
 type Page = (typeof PAGES)[number];
+
+type NavLink = { id: Page; label: string; anchor?: string };
 
 type NavbarProps = {
   currentPage: string;
@@ -21,15 +23,21 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenE
   const [mobileOpen, setMobileOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 26, restDelta: 0.001 });
-  // At the top of the home page the header sits on a dark photograph.
+  // At the top of the home page the header sits on a photograph.
   const overHero = currentPage === 'home' && !scrolled;
 
-  const links: { id: Page; label: string }[] = [
-    { id: 'home', label: t.nav.retreat },
+  // Four links only — the header is a signpost, not a sitemap.
+  const links: NavLink[] = [
     { id: 'stay', label: t.nav.stay },
+    { id: 'experiences', label: t.nav.dayOut, anchor: 'day-out' },
     { id: 'experiences', label: t.nav.experiences },
-    { id: 'gallery', label: t.nav.gallery },
     { id: 'visit', label: t.nav.visit },
+  ];
+
+  const sheetLinks: NavLink[] = [
+    { id: 'home', label: t.nav.retreat },
+    ...links,
+    { id: 'gallery', label: t.nav.gallery },
   ];
 
   useEffect(() => {
@@ -50,9 +58,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenE
     setMobileOpen(false);
   }, [currentPage]);
 
-  const go = (id: string) => {
+  const go = (id: string, anchor?: string) => {
     onNavigate(id);
     setMobileOpen(false);
+    if (anchor) {
+      window.setTimeout(() => {
+        document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 260);
+    }
   };
 
   return (
@@ -61,10 +74,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenE
         className={clsx(
           'fixed inset-x-0 top-0 z-50 transition-all duration-500',
           scrolled
-            ? 'border-b border-line bg-[color:color-mix(in_srgb,var(--paper)_88%,transparent)] backdrop-blur-xl'
+            ? 'border-b border-line bg-[color:color-mix(in_srgb,var(--paper)_86%,transparent)] backdrop-blur-xl'
             : overHero
-              ? 'border-b border-transparent bg-gradient-to-b from-black/45 via-black/15 to-transparent'
-              : 'border-b border-transparent bg-transparent',
+              ? 'border-b border-transparent bg-gradient-to-b from-[#0a0d0a]/50 via-[#0a0d0a]/12 to-transparent'
+              : 'border-b border-transparent',
         )}
       >
         <motion.div
@@ -72,25 +85,27 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenE
           className="absolute inset-x-0 top-0 h-[2px] origin-left bg-ember"
           style={{ scaleX: progress }}
         />
-        <div className="mx-auto flex h-[70px] w-full max-w-[1400px] items-center gap-4 px-5 md:px-8">
-          {/* Brand */}
+        <div className="mx-auto grid h-[74px] w-full max-w-[1400px] grid-cols-[1fr_auto] items-center gap-4 px-5 md:px-8 lg:grid-cols-[1fr_auto_1fr]">
+          {/* ---------------------------------------------------- Brand mark */}
           <button
             type="button"
             onClick={() => go('home')}
-            className="group flex shrink-0 items-center gap-2.5 text-left"
+            className="group flex shrink-0 items-center gap-3 text-left"
             aria-label={t.nav.brand}
           >
-            <img
-              src="/images/opt/brand-logo-128.webp"
-              alt=""
-              width={34}
-              height={34}
-              className="h-[34px] w-[34px] object-contain transition-transform duration-500 group-hover:-rotate-6"
-            />
-            <span className="hidden min-w-0 leading-none sm:block">
+            <span
+              aria-hidden
+              className={clsx(
+                'monogram transition-colors duration-500',
+                overHero ? 'text-[#f3ca86]' : 'text-ember',
+              )}
+            >
+              <span className="monogram-glyph">ন</span>
+            </span>
+            <span className="min-w-0 leading-none">
               <span
                 className={clsx(
-                  'block font-display text-[1.02rem] tracking-[-0.02em] transition-colors duration-500',
+                  'block font-display text-[1.04rem] tracking-[-0.015em] transition-colors duration-500',
                   overHero ? 'text-[#fdf8ee]' : 'text-ink',
                 )}
               >
@@ -98,8 +113,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenE
               </span>
               <span
                 className={clsx(
-                  'mt-1 hidden text-[0.6rem] font-medium uppercase tracking-[0.18em] transition-colors duration-500 sm:block',
-                  overHero ? 'text-[#f3ca86]/80' : 'text-ink-faint',
+                  'mt-[6px] block text-[0.55rem] font-semibold uppercase tracking-[0.26em] transition-colors duration-500',
+                  overHero ? 'text-[#f3ca86]/85' : 'text-ink-faint',
                 )}
               >
                 {t.nav.tagline}
@@ -107,108 +122,99 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenE
             </span>
           </button>
 
-          {/* Desktop nav */}
-          <nav className="mx-auto hidden items-center gap-0.5 lg:flex" aria-label="Primary">
-            {links.map((link) => {
-              const active = currentPage === link.id;
+          {/* -------------------------------------------------- Desktop links */}
+          <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+            {links.map((link, i) => {
+              const active = currentPage === link.id && !link.anchor;
               return (
                 <button
-                  key={link.id}
+                  key={`${link.id}-${i}`}
                   type="button"
-                  onClick={() => go(link.id)}
+                  onClick={() => go(link.id, link.anchor)}
                   aria-current={active ? 'page' : undefined}
                   className={clsx(
-                    'relative rounded-full px-3.5 py-2 text-[0.86rem] font-medium transition-colors duration-300',
+                    'group relative py-2 text-[0.84rem] font-medium tracking-[0.005em] transition-colors duration-300',
                     overHero
                       ? active
                         ? 'text-[#fdf8ee]'
-                        : 'text-[#fdf8ee]/80 hover:text-[#fdf8ee]'
+                        : 'text-[#fdf8ee]/75 hover:text-[#fdf8ee]'
                       : active
                         ? 'text-ink'
                         : 'text-ink-soft hover:text-ink',
                   )}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="nav-active"
+                  <span className="relative">
+                    {link.label}
+                    <span
+                      aria-hidden
                       className={clsx(
-                        'absolute inset-0 rounded-full border',
-                        overHero
-                          ? 'border-white/25 bg-white/10'
-                          : 'border-line bg-[color:color-mix(in_srgb,var(--paper-2)_80%,transparent)]',
+                        'absolute -bottom-1.5 left-0 h-[1px] origin-left bg-current transition-transform duration-400',
+                        active ? 'w-full scale-x-100' : 'w-full scale-x-0 group-hover:scale-x-100',
                       )}
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     />
-                  )}
-                  <span className="relative z-10">{link.label}</span>
+                  </span>
                 </button>
               );
             })}
           </nav>
 
-          {/* Utilities */}
-          <div className="ml-auto flex items-center gap-2 lg:ml-0">
-            <ThemeToggle onDark={overHero} className="mr-1" />
-
+          {/* ------------------------------------------------------ Utilities */}
+          <div className="flex items-center justify-end gap-2">
+            {/* Compact বাং | EN — the active language carries the colour. */}
             <button
               type="button"
               onClick={toggleLanguage}
               aria-label={t.meta.switchAria}
               className={clsx(
-                'relative flex h-8 items-center gap-0.5 rounded-full border px-1 text-[0.68rem] font-semibold transition-colors duration-500',
-                overHero ? 'border-white/25' : 'border-line',
+                'flex h-8 items-center text-[0.68rem] font-semibold tracking-wide transition-colors duration-500',
+                overHero ? 'text-[#fdf8ee]' : 'text-ink',
               )}
             >
-              {(['bn', 'en'] as const).map((lang) => (
-                <span key={lang} className="relative px-2 py-1">
-                  {language === lang && (
-                    <motion.span
-                      layoutId="lang-active"
-                      className="absolute inset-0 rounded-full bg-ember"
-                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+              {(['bn', 'en'] as const).map((lang, i) => (
+                <React.Fragment key={lang}>
+                  {i === 1 && (
+                    <span
+                      aria-hidden
+                      className={clsx(
+                        'mx-1.5 h-3 w-px',
+                        overHero ? 'bg-white/25' : 'bg-line',
+                      )}
                     />
                   )}
                   <span
                     className={clsx(
-                      'relative z-10 transition-colors duration-300',
+                      'transition-colors duration-300',
                       language === lang
-                        ? 'text-[color:var(--on-ember)]'
+                        ? overHero
+                          ? 'text-[#f3ca86]'
+                          : 'text-ember'
                         : overHero
-                          ? 'text-[#fdf8ee]/70'
-                          : 'text-ink-soft',
+                          ? 'text-[#fdf8ee]/55'
+                          : 'text-ink-faint',
                     )}
                   >
                     {lang === 'bn' ? 'বাং' : 'EN'}
                   </span>
-                </span>
+                </React.Fragment>
               ))}
             </button>
 
-            <a
-              href="tel:+8801772224281"
-              className={clsx(
-                'ml-1 hidden items-center gap-1.5 text-[0.78rem] font-semibold transition-colors xl:flex',
-                overHero ? 'text-[#fdf8ee]/75 hover:text-[#f3ca86]' : 'text-ink-soft hover:text-ember',
-              )}
-            >
-              <Phone className="h-3.5 w-3.5" />
-              01772-224281
-            </a>
+            <ThemeToggle onDark={overHero} className="ml-2" />
 
             <MagneticButton
               size="sm"
               onClick={onOpenEnquiry}
-              className="ml-1 hidden md:inline-flex"
+              className="ml-3 hidden md:inline-flex"
               icon={<ArrowUpRight className="h-3.5 w-3.5" />}
             >
-              {t.nav.enquire}
+              {t.nav.reserve}
             </MagneticButton>
 
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               className={clsx(
-                'grid h-9 w-9 place-items-center rounded-full border transition-colors lg:hidden',
+                'ml-1 grid h-9 w-9 place-items-center rounded-full border transition-colors lg:hidden',
                 overHero ? 'border-white/25 text-[#fdf8ee]' : 'border-line text-ink',
               )}
               aria-label={t.nav.menu}
@@ -220,7 +226,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenE
         </div>
       </header>
 
-      {/* Mobile sheet */}
+      {/* ------------------------------------------------------- Mobile sheet */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -251,11 +257,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenE
               </div>
 
               <nav className="mt-6 flex flex-col" aria-label="Mobile">
-                {links.map((link, i) => (
+                {sheetLinks.map((link, i) => (
                   <motion.button
-                    key={link.id}
+                    key={`${link.id}-${i}`}
                     type="button"
-                    onClick={() => go(link.id)}
+                    onClick={() => go(link.id, link.anchor)}
                     initial={{ opacity: 0, x: -12 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.05 + i * 0.045, duration: 0.35 }}
@@ -264,26 +270,19 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenE
                     <span
                       className={clsx(
                         'display text-[1.65rem]',
-                        currentPage === link.id ? 'text-ember' : 'text-ink',
+                        currentPage === link.id && !link.anchor ? 'text-ember' : 'text-ink',
                       )}
                     >
                       {link.label}
                     </span>
-                    <span className="font-mono text-[0.62rem] text-ink-faint">
-                      0{i + 1}
-                    </span>
+                    <span className="font-mono text-[0.62rem] text-ink-faint">0{i + 1}</span>
                   </motion.button>
                 ))}
               </nav>
 
               <div className="mt-6 flex items-center justify-between gap-3">
                 <ThemeToggle showLabel />
-                <button
-                  type="button"
-                  onClick={toggleLanguage}
-                  className="pill"
-                  aria-label={t.meta.switchAria}
-                >
+                <button type="button" onClick={toggleLanguage} className="pill" aria-label={t.meta.switchAria}>
                   {t.meta.switchLabel}
                 </button>
               </div>
@@ -298,15 +297,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenE
                   }}
                   icon={<ArrowUpRight className="h-4 w-4" />}
                 >
-                  {t.nav.enquire}
+                  {t.nav.reserve}
                 </MagneticButton>
-                <a
-                  href="tel:+8801772224281"
-                  className="flex items-center justify-center gap-2 rounded-full border border-line py-3 text-sm font-semibold text-ink"
-                >
-                  <Phone className="h-4 w-4 text-ember" />
-                  01772-224281
-                </a>
                 <p className="text-center text-[0.68rem] text-ink-faint">{t.footer.hours}</p>
               </div>
             </motion.div>

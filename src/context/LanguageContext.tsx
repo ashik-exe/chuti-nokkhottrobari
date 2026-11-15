@@ -13,8 +13,9 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-const STORAGE_KEY = 'chuti_nokkhottobari_lang_v2';
-const LEGACY_STORAGE_KEY = 'chuti_nokkhottobari_lang';
+const STORAGE_KEY = 'chuti_nokkhottrobari_lang_v2';
+// Older builds spelled the brand with a doubled t; clear those keys on read.
+const LEGACY_STORAGE_KEYS = ['chuti_nokkhottobari_lang_v2', 'chuti_nokkhottobari_lang'];
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [language, setLanguageState] = useState<Language>(() => {
@@ -25,7 +26,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         if (queryLang === 'bn' || queryLang === 'en') return queryLang;
       }
       if (typeof window !== 'undefined' && window.localStorage) {
-        localStorage.removeItem(LEGACY_STORAGE_KEY);
+        LEGACY_STORAGE_KEYS.forEach((key) => localStorage.removeItem(key));
       }
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved === 'en' || saved === 'bn') return saved;

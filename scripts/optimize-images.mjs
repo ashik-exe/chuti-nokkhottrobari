@@ -11,7 +11,7 @@
  * Output: public/images/opt/*  +  src/data/image-manifest.json
  */
 import sharp from 'sharp';
-import { readdir, mkdir, writeFile, stat } from 'node:fs/promises';
+import { readdir, readFile, mkdir, writeFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 
 const SRC = 'public/images/resort';
@@ -21,8 +21,18 @@ const MANIFEST = 'src/data/image-manifest.json';
 const WIDTHS = [480, 768, 1100, 1600, 2000];
 
 // Per-image art direction. `focus` is the crop anchor used for tight ratios.
+// `sunlit` skips grey-world balancing: these frames were shot in golden light and
+// neutralising them is exactly what turns them grey-green and hazy.
 const TUNING = {
-  'hero-water-cottages.jpg': { sharpen: 0.9, sat: 1.05, crop: 'centre' },
+  'hero-water-cottages.jpg': {
+    sunlit: true,
+    sharpen: 1.15,
+    sat: 1.17,
+    brightness: 1.06,
+    lift: [0.9, 18],
+    quality: 62,
+    crop: 'centre',
+  },
   'event-poolside-party.jpg': { sharpen: 1.0, sat: 1.04, crop: 'attention' },
 };
 
@@ -38,6 +48,24 @@ const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 async function grade(input, tune) {
   const img = sharp(input, { failOn: 'none' }).rotate();
   const meta = await img.metadata();
+
+  if (tune.sunlit) {
+    // Keep the light the photographer found: warm the highlights, hold the greens.
+    return {
+      meta,
+      pipeline: img
+        .recomb([
+          [1.045, 0, 0],
+          [0, 1.0, 0],
+          [0, 0, 0.955],
+        ])
+        .clahe({ width: 180, height: 180, maxSlope: 3 })
+        .linear(...(tune.lift ?? [1.06, -2]))
+        .modulate({ saturation: tune.sat ?? 1.14, brightness: tune.brightness ?? 1.1 })
+        .sharpen({ sigma: tune.sharpen ?? 1.05, m1: 0.5, m2: 0.75 }),
+    };
+  }
+
   const stats = await img.stats();
   const means = stats.channels.slice(0, 3).map((c) => c.mean);
   const grey = means.reduce((a, b) => a + b, 0) / 3;
@@ -64,8 +92,22 @@ async function grade(input, tune) {
 
 async function run() {
   await mkdir(OUT, { recursive: true });
-  const files = (await readdir(SRC)).filter((f) => /\.(jpe?g|png)$/i.test(f));
-  const manifest = {};
+  const only = (process.env.ONLY ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+  let files = (await readdir(SRC)).filter((f) => /\.(jpe?g|png)$/i.test(f));
+  if (only.length) {
+    files = files.filter((f) => only.some((o) => slug(f).includes(o)));
+    if (!files.length) throw new Error(`ONLY=${process.env.ONLY} matched no source files`);
+  }
+
+  // Partial runs merge into the existing manifest instead of dropping entries.
+  let manifest = {};
+  if (only.length) {
+    try {
+      manifest = JSON.parse(await readFile(MANIFEST, 'utf8'));
+    } catch {
+      manifest = {};
+    }
+  }
 
   for (const file of files) {
     const filePath = path.join(SRC, file);
@@ -88,7 +130,7 @@ async function run() {
         const name = `${key}-${w}.${fmt}`;
         await sharp(buffer.data)
           .resize({ width: w, height: h, fit: 'cover', position: tune.crop ?? 'centre' })
-          [fmt]({ quality: fmt === 'avif' ? 52 : 76, effort: 4 })
+          [fmt]({ quality: fmt === 'avif' ? (tune.quality ?? 52) : Math.min(90, (tune.quality ?? 52) + 22), effort: 4 })
           .toFile(path.join(OUT, name));
         (entry.sources[fmt] ??= []).push({ w, src: `/images/opt/${name}`, bytes: (await stat(path.join(OUT, name))).size });
       }
