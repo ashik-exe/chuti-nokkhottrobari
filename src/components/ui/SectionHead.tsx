@@ -9,6 +9,8 @@ type SectionHeadProps = {
   align?: 'left' | 'center';
   action?: React.ReactNode;
   className?: string;
+  /** Heading level — pages use h1, in-page sections use h2. */
+  as?: 'h1' | 'h2';
 };
 
 export const SectionHead: React.FC<SectionHeadProps> = ({
@@ -18,6 +20,7 @@ export const SectionHead: React.FC<SectionHeadProps> = ({
   align = 'left',
   action,
   className,
+  as: Heading = 'h2',
 }) => (
   <div
     className={clsx(
@@ -41,7 +44,7 @@ export const SectionHead: React.FC<SectionHeadProps> = ({
         </Reveal>
       )}
       <Reveal delay={0.05}>
-        <h2 className="display text-[clamp(1.85rem,4.2vw,3.25rem)] text-ink">{title}</h2>
+        <Heading className="display text-[clamp(1.85rem,4.2vw,3.25rem)] text-ink">{title}</Heading>
       </Reveal>
       {lede && (
         <Reveal delay={0.1}>

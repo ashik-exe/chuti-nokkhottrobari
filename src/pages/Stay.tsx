@@ -21,6 +21,7 @@ export const Stay: React.FC<Props> = ({ onOpenEnquiry }) => {
         <div className="mx-auto w-full max-w-[1400px] px-5 md:px-8">
           <SectionHead
             eyebrow={t.stays.eyebrow}
+            as="h1"
             title={
               <>
                 {t.stays.title}

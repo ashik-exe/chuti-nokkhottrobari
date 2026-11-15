@@ -37,6 +37,7 @@ export const Gallery: React.FC<Props> = ({ onOpenLightbox }) => {
         <div className="mx-auto w-full max-w-[1400px] px-5 md:px-8">
           <SectionHead
             eyebrow={t.nav.gallery}
+            as="h1"
             title={
               <>
                 {pick('The place, as it is', 'যেমন আছে, তেমনই')}

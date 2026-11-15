@@ -38,6 +38,7 @@ export const Experiences: React.FC<Props> = ({ onOpenEnquiry }) => {
         <div className="mx-auto w-full max-w-[1400px] px-5 md:px-8">
           <SectionHead
             eyebrow={t.experiences.eyebrow}
+            as="h1"
             title={
               <>
                 {t.experiences.title}
