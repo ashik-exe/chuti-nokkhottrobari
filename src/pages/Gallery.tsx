@@ -1,115 +1,138 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { Maximize2 } from 'lucide-react';
+import { clsx } from 'clsx';
 import { useLanguage } from '../context/LanguageContext.tsx';
 import { galleryData, galleryCategories, type GalleryPhoto } from '../data/galleryImages.ts';
-import { Maximize2, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Picture } from '../components/ui/Picture.tsx';
+import { SectionHead } from '../components/ui/SectionHead.tsx';
 
-interface GalleryProps {
-  onOpenLightbox: (index: number) => void;
-}
+type Props = { onOpenLightbox: (index: number) => void };
 
-export const Gallery: React.FC<GalleryProps> = ({ onOpenLightbox }) => {
-  const { language } = useLanguage();
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+const RATIO: Record<GalleryPhoto['aspect'], string> = {
+  portrait: 'aspect-[3/4]',
+  landscape: 'aspect-[4/3]',
+  square: 'aspect-square',
+  panoramic: 'aspect-[16/9]',
+};
 
-  const filteredPhotos = selectedCategory === 'all'
-    ? galleryData
-    : galleryData.filter(p => p.category === selectedCategory);
+export const Gallery: React.FC<Props> = ({ onOpenLightbox }) => {
+  const { t, pick } = useLanguage();
+  const [filter, setFilter] = useState('all');
+  const reduce = useReducedMotion();
+
+  const photos = useMemo(
+    () => (filter === 'all' ? galleryData : galleryData.filter((p) => p.category === filter)),
+    [filter],
+  );
+
+  const open = (photo: GalleryPhoto) => {
+    const index = galleryData.findIndex((p) => p.id === photo.id);
+    if (index >= 0) onOpenLightbox(index);
+  };
 
   return (
-    <div className="w-full pt-28 sm:pt-36 pb-28 bg-warm-ivory text-charcoal">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Gallery Header */}
-        <div className="max-w-3xl mb-12 sm:mb-16 border-b border-charcoal/10 pb-8">
-          <span className="text-xs font-mono uppercase tracking-[0.2em] text-pine-green block mb-2 font-medium">
-            {language === 'bn' ? 'আলোকচিত্র সংগ্রহ · যাচাইকৃত ফটোগ্রাফি' : 'VISUAL ARCHIVE · AUTHENTIC RESORT PHOTOGRAPHY'}
-          </span>
-          <h1 className={`text-3xl sm:text-5xl font-editorial-display font-medium text-deep-forest leading-tight mb-4 ${
-            language === 'bn' ? 'font-editorial-display' : ''
-          }`}>
-            {language === 'bn'
-              ? 'নক্ষত্রবাড়ির নিসর্গ, কাঠের স্থাপত্য ও স্নিগ্ধ জলের প্রতিচ্ছবি'
-              : 'The Natural & Architectural Gallery'}
-          </h1>
-          <p className="text-sm sm:text-base text-charcoal/80 font-light leading-relaxed measure-prose">
-            {language === 'bn'
-              ? 'এখানে প্রদর্শিত প্রতিটি ছবি ছুটি নক্ষত্রবাড়ি রিসোর্টের সরাসরি অফিশিয়াল রেকর্ড থেকে যাচাইকৃত। কোনো কৃত্রিম স্টক ছবি বা এআই-জেনারেটেড ইমেজ ব্যবহার করা হয়নি।'
-              : 'A curated visual archive capturing the morning mist on the lake, handcrafted wooden stilt cottages, and the deep forest canopy of Gazipur. All photographs are documented from verified property records.'}
-          </p>
+    <div>
+      <section className="border-b border-line bg-paper-2/40 pb-10 pt-32 md:pb-14 md:pt-40">
+        <div className="mx-auto w-full max-w-[1400px] px-5 md:px-8">
+          <SectionHead
+            eyebrow={t.nav.gallery}
+            title={
+              <>
+                {pick('The place, as it is', 'যেমন আছে, তেমনই')}
+                <span className="italic text-ember">.</span>
+              </>
+            }
+            lede={pick(
+              'Every frame here comes from the resort’s own archive. No stock photography, no renders.',
+              'এখানকার প্রতিটি ছবি রিসোর্টের নিজস্ব সংগ্রহ থেকে। কোনো স্টক ছবি নেই, কোনো রেন্ডার নেই।',
+            )}
+          />
+
+          <div className="no-scrollbar -mx-5 mt-8 flex gap-2 overflow-x-auto px-5 md:mx-0 md:px-0">
+            {galleryCategories.map((cat) => {
+              const active = filter === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setFilter(cat.id)}
+                  aria-pressed={active}
+                  className={clsx(
+                    'relative shrink-0 rounded-full border px-4 py-2 text-[0.76rem] font-semibold transition-colors duration-300',
+                    active
+                      ? 'border-ink text-paper'
+                      : 'border-line text-ink-soft hover:border-ember/40 hover:text-ink',
+                  )}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="gallery-filter"
+                      className="absolute inset-0 rounded-full bg-ink"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    />
+                  )}
+                  <span className="relative z-10">{pick(cat.nameEn, cat.nameBn)}</span>
+                </button>
+              );
+            })}
+            <span className="ml-auto hidden shrink-0 items-center font-mono text-[0.62rem] text-ink-faint sm:flex">
+              {String(photos.length).padStart(2, '0')} frames
+            </span>
+          </div>
         </div>
+      </section>
 
-        {/* Category Filter Selector */}
-        <div className="flex flex-wrap items-center gap-2 mb-14 border-b border-charcoal/15 pb-4 text-xs font-mono">
-          {galleryCategories.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setSelectedCategory(cat.id)}
-              className={`px-4 py-2 transition-all uppercase tracking-wider text-[11px] ${
-                selectedCategory === cat.id
-                  ? 'bg-deep-forest text-warm-ivory font-semibold'
-                  : 'text-charcoal/70 hover:text-deep-forest hover:bg-sand/30'
-              }`}
-            >
-              {language === 'bn' ? cat.nameBn : cat.nameEn}
-            </button>
-          ))}
-        </div>
-
-        {/* Balanced Responsive Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-start">
-          {filteredPhotos.map((photo: GalleryPhoto, idx: number) => {
-            const globalIndex = galleryData.findIndex(p => p.id === photo.id);
-
-            return (
-              <div
+      <section className="mx-auto w-full max-w-[1400px] px-5 py-10 md:px-8 md:py-14">
+        <motion.div layout className="columns-2 gap-3 md:columns-3 lg:gap-4 [&>*]:mb-3 lg:[&>*]:mb-4">
+          <AnimatePresence>
+            {photos.map((photo, i) => (
+              <motion.button
                 key={photo.id}
-                onClick={() => onOpenLightbox(globalIndex)}
-                className="group cursor-pointer bg-sand/30 p-2 sm:p-3 border border-charcoal/15 transition-all duration-300 hover:border-deep-forest hover:shadow-md flex flex-col justify-between"
+                type="button"
+                layout
+                initial={reduce ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduce ? undefined : { opacity: 0 }}
+                transition={{ duration: 0.45, delay: Math.min(i * 0.02, 0.2), ease: [0.22, 1, 0.36, 1] }}
+                onClick={() => open(photo)}
+                className="group relative block w-full break-inside-avoid overflow-hidden rounded-xl text-left"
+                aria-label={pick(photo.titleEn, photo.titleBn)}
               >
-                <div className="relative aspect-[16/11] overflow-hidden bg-sand/20">
-                  <img
-                    src={photo.src}
-                    alt={language === 'bn' ? photo.titleBn : photo.titleEn}
-                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
-                    loading="lazy"
-                  />
-                  <div className="absolute top-2.5 left-2.5 bg-black/65 backdrop-blur-sm text-warm-ivory text-[10px] font-mono px-2 py-0.5 uppercase tracking-widest">
-                    {photo.category}
-                  </div>
-                </div>
+                <Picture
+                  src={photo.src}
+                  alt={pick(photo.titleEn, photo.titleBn)}
+                  sizes="(min-width: 1024px) 440px, 50vw"
+                  className={clsx('w-full', RATIO[photo.aspect])}
+                  imgClassName="transition-transform duration-[900ms] ease-silk group-hover:scale-[1.05]"
+                />
 
-                <div className="pt-3 px-1 flex flex-col justify-between flex-1">
-                  <div className="flex items-baseline justify-between gap-2 mb-1">
-                    <h3 className={`text-base font-editorial-display font-medium text-deep-forest group-hover:text-pine-green transition-colors ${
-                      language === 'bn' ? 'font-editorial-display text-base' : ''
-                    }`}>
-                      {language === 'bn' ? photo.titleBn : photo.titleEn}
-                    </h3>
-                    <span className="font-mono text-[10px] text-muted-gold shrink-0">
-                      #{idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
-                    </span>
-                  </div>
+                <span className="absolute inset-0 bg-gradient-to-t from-[#070a14]/80 via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-95" />
 
-                  <p className="text-xs text-charcoal/75 font-light leading-relaxed mb-3 line-clamp-2">
-                    {language === 'bn' ? photo.captionBn : photo.captionEn}
-                  </p>
+                <span className="absolute right-2.5 top-2.5 grid h-8 w-8 place-items-center rounded-full border border-white/25 bg-black/25 text-white opacity-0 backdrop-blur-md transition-all duration-500 group-hover:opacity-100">
+                  <Maximize2 className="h-3.5 w-3.5" />
+                </span>
 
-                  <div className="pt-2 border-t border-charcoal/10 flex items-center justify-between text-[10px] font-mono text-soft-grey mt-auto">
-                    <span className="inline-flex items-center gap-1 text-pine-green">
-                      <ShieldCheck className="w-3 h-3" />
-                      <span>Verified Record</span>
-                    </span>
-                    <span className="group-hover:text-deep-forest transition-colors flex items-center gap-0.5 font-medium">
-                      {language === 'bn' ? 'বড় করে দেখুন ↗' : 'Expand View ↗'}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+                <span className="absolute inset-x-0 bottom-0 p-3 md:p-3.5">
+                  <span className="block text-[0.76rem] font-semibold leading-snug text-white">
+                    {pick(photo.titleEn, photo.titleBn)}
+                  </span>
+                  <span className="mt-0.5 block max-h-0 overflow-hidden text-[0.66rem] leading-relaxed text-white/70 transition-all duration-500 group-hover:max-h-16">
+                    {pick(photo.captionEn, photo.captionBn)}
+                  </span>
+                </span>
+              </motion.button>
+            ))}
+          </AnimatePresence>
+        </motion.div>
 
-      </div>
+        <p className="mt-8 text-center text-[0.68rem] text-ink-faint">
+          {pick(
+            'Two source files in the archive are 1900×200 banner strips and are not displayed.',
+            'সংগ্রহে দুটি ফাইল ১৯০০×২০০ ব্যানার স্ট্রিপ, সেগুলো দেখানো হয়নি।',
+          )}
+        </p>
+      </section>
     </div>
   );
 };

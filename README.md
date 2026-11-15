@@ -1,107 +1,93 @@
-# Chuti Nokkhottobari Resort — Redesigned Premium Website Demo
-## Architectural Nature Sanctuary × Editorial Travel Journal × Bengali Hospitality
+# Chuti Nokkhottobari — House of Stars
 
-A differentiated digital hospitality experience built for **Chuti Nokkhottobari Resort** (Rajendrapur, Gazipur, Bangladesh). Designed as an independent hospitality brand with its own creative direction, eliminating all generic SaaS patterns, repeated card grids, and AI tropes.
+A full redesign of the Chuti Nokkhottobari resort site (Chinashukhania, Rajendrapur,
+Gazipur). Five pages, bilingual **Bangla-first** copy, and one signature idea:
+**Daylight vs. Starlight**.
 
----
+- **Daylight** — alabaster paper, sunlit terracotta, moss green, Fraunces + Manrope.
+- **Starlight** — midnight indigo (`#0B1021`), lantern gold, ambient constellations.
 
-## 🌿 Creative Direction: "Escape the ordinary. Find your quiet in nature."
-
-Conceived and designed by acclaimed filmmaker and architect **Tauquir Ahmed** and artist **Bipasha Hayat**, Nokkhottrobari was envisioned as an *introvert sanctuary* built on stilts over water to preserve the Gazipur sal forest floor.
-
-### Visual Identity System
-- **Canvas Palette:**
-  - Warm Ivory: `#F7F5EF` (Primary natural paper canvas)
-  - Deep Forest: `#183B2C` (Architectural accents, selected headers, primary CTAs)
-  - Pine Green: `#315C46` (Subtle botanical links & verified indicators)
-  - Sand & Sand-Light: `#DCCFB9` / `#EFE7DA` (Hairline rules, dossier backgrounds)
-  - Muted Gold: `#B69A66` (Quiet plate counters & issue numerals)
-  - Charcoal: `#242923` (High-contrast editorial typography)
-  - Soft Grey: `#777D75` (Metadata & technical specifications)
-- **Typography Architecture (CSS Variables):**
-  - English Display: *Cormorant Garamond* (warm, literary, architectural)
-  - English Body & Dossier: *Manrope* (clean, rhythmic, legible)
-  - Bengali Display: *Noto Serif Bengali* (dignified cultural serif)
-  - Bengali Body & UI: *Hind Siliguri* (natural line height and spacing)
-  - Editorial drop-caps, controlled line measures (`max-width: 62ch`), and hairline borders (`border: 1px solid rgba(36, 41, 35, 0.12)`).
+The toggle in the header rebuilds the whole palette through CSS custom properties;
+no separate stylesheet, no page reload.
 
 ---
 
-## 🏛️ Website Architecture (5 Distinctive Editorial Pages)
+## Stack
 
-1. **The Sanctuary (`/#home`):**
-   - **Opening Spread:** Asymmetrical magazine double-spread with architectural plate (`hero-water-cottages-opt.jpg`), master headline, and issue dossier bar.
-   - **The Introvert Thesis:** Editorial pull-quote by Tauquir Ahmed, drop-cap essay, authentic family portrait (`taukirnfamily.jpg`), and 4-part numbered architectural tenets index.
-   - **The Living Catalogue:** Signature overwater cottage showcase across an asymmetric split with floor plan metrics, accompanied by staggered hotel and family sanctuary profiles.
-   - **The Leisure Chronicle:** Narrative chronological day timeline (`06:30` Dawn boating, `13:00` Midday table with 3 verified menus, `15:30` Hayward American aquatics).
-   - **Curated Visual Archive:** 4-plate exhibition layout with museum-grade zoom previews.
-   - **Groundwork & Location:** Distance roadmap, coordinates (`24.0747° N, 90.4140° E`), verified hotlines, and embedded Google Maps pin.
-   - **The Closing Invitation:** Full-width Deep Forest spread inviting reservation enquiries.
+| Layer | Choice |
+| --- | --- |
+| Build | Vite 6 + React 19 + TypeScript |
+| Styling | Tailwind 3 with CSS-variable tokens (`src/styles/index.css`) |
+| Motion | Motion 12 (`motion/react`) springs, layout transitions, scroll reveals |
+| Images | `sharp` pipeline → AVIF + WebP `srcset` ladders + 24px LQIP |
+| Routing | Hash routing (`#home`, `#stay`, `#experiences`, `#gallery`, `#visit`) |
 
-2. **Residences Catalogue (`/#stay`):**
-   - Architectural catalogue format with hairline category filters (Water Bungalow, Hotel Complex, Family Bungalow, Conference Center).
-   - Large authentic photography, verified capacities, bedding configurations, square footage, orientations, and honest seasonal rate caveats.
-   - Interactive zoom lightbox and contextual enquiry pre-selection.
-
-3. **Leisure Journal (`/#experiences`):**
-   - Chapter-based editorial layout:
-     - *Chapter I: The Day-Out Gathering* (Three verified menus: Bengali Feast, Indian Specialty, Chinese Curated; refreshment room policy; boating; sports).
-     - *Chapter II: Night Stay Retreat* (Couple and family full-board packages, Mushok 6.3 VAT info, 50% advance policy).
-     - *Chapter III: American Hayward Aquatics* (Technical pumps, ornamental spouts, jacuzzi).
-     - *Chapter IV: The Cinematic Heritage* (Period film shooting sets, screening theater, library).
-     - *Chapter V: Club Recreations* (Tournament billiards, table tennis, kids play zone).
-
-4. **Visual Plates Exhibition (`/#gallery`):**
-   - Museum-grade architectural gallery with plate numbers (`PLATE NO. 01` to `18`).
-   - Varied aspect ratios (16:10, 4:3, 16:9) avoiding uniform square grids.
-   - Full keyboard-accessible Lightbox with ArrowLeft, ArrowRight, and Escape controls.
-
-5. **Guest Dossier & Reception (`/#visit`):**
-   - Executive reservation desk layout.
-   - Verified hotlines (`01772-224281`, `01772-224282`, `01771-799410`, `01977-356165`) and landline (`+88-02-9835173`).
-   - Dhaka corporate office (New DOHS Mohakhali) and Gazipur resort campus address.
-   - Accessible enquiry form with transparent simulation notice, party counters, and instant WhatsApp / Phone call fallback.
-
----
-
-## 🚫 AI-Slop Elimination & Differentiation Guarantee
-
-This project deliberately avoids tropes used in other client demos:
-- ❌ No sticky top warning banners.
-- ❌ No floating corner WhatsApp widgets or pulsing badges.
-- ❌ No dark full-bleed gradient heroes with centered text.
-- ❌ No repetitive 3-column card grids.
-- ❌ No pill-shaped buttons with random icons.
-- ❌ No fake booking engines or claims of live inventory.
-- ❌ No circular symbolic links or recursive folder references.
-
----
-
-## 🛠️ Setup & Running Instructions
+## Commands
 
 ```bash
-# Navigate to project directory
-cd "Project 03 - Chuti Nokkhottobari"
-
-# Install dependencies (already completed)
-npm install
-
-# Start development server
-npm run dev
-
-# Build production bundle
-npm run build
-
-# Preview production build locally
-npm run preview
+npm run dev             # dev server
+npm run build           # tsc -b && vite build
+npm run preview         # serve dist/
+npm run optimize:images # rebuild public/images/opt + src/data/image-manifest.json
+npm run qa:verify       # Playwright interaction suite (preview server must be running)
+npm run qa:shots        # screenshots; set JOBS="home:1440:bn:night,stay:375:en:day"
 ```
 
----
+## Image pipeline
 
-## 📋 Audit Manifests & Documentation
+`scripts/optimize-images.mjs` treats the source archive as a single editorial set:
 
-- [`chuti_nokkhottobari_research_notes.md`](file:///home/Ashik_exe/Downloads/Projects/github/Project%20CHUTI%20NOKKHOTTOBARI/chuti_nokkhottobari_research_notes.md): Verified reference website research notes and architectural background.
-- [`chuti_nokkhottobari_media_source_manifest.csv`](file:///home/Ashik_exe/Downloads/Projects/github/Project%20CHUTI%20NOKKHOTTOBARI/chuti_nokkhottobari_media_source_manifest.csv): Provenance manifest for all 31 authentic property images.
-- [`chuti_nokkhottobari_research_verification_matrix.csv`](file:///home/Ashik_exe/Downloads/Projects/github/Project%20CHUTI%20NOKKHOTTOBARI/chuti_nokkhottobari_research_verification_matrix.csv): Business details verification matrix.
-- [`chuti_nokkhottobari_unverified_information.md`](file:///home/Ashik_exe/Downloads/Projects/github/Project%20CHUTI%20NOKKHOTTOBARI/chuti_nokkhottobari_unverified_information.md): Detailed handling of unverified seasonal tariffs.
-- [`chuti_nokkhottobari_final_qa_report.md`](file:///home/Ashik_exe/Downloads/Projects/github/Project%20CHUTI%20NOKKHOTTOBARI/chuti_nokkhottobari_final_qa_report.md): Final multi-viewport QA testing report.
+1. Grey-world white balance, clamped to ±6% so images share one colour temperature.
+2. Gentle linear contrast + saturation, no Instagram overshoot.
+3. Low-amount unsharp mask to recover JPEG softness.
+4. Width ladder `480 / 768 / 1100 / 1600 / 2000` in AVIF and WebP.
+5. 24px WebP placeholder emitted as a data URI for blur-up.
+
+Output lands in `public/images/opt/` plus a typed manifest at
+`src/data/image-manifest.json`. `src/lib/media.ts` + `src/components/ui/Picture.tsx`
+consume it, so pages never reference an original multi-megabyte JPEG.
+
+**Two source files are unusable 1900×200 banner strips** —
+`facility-swimming-pool.jpg` and `recreation-boating-lake.jpg`. They are replaced in
+the UI with authentic poolside and lakeside frames, and flagged in the gallery and
+experiences pages.
+
+## Structure
+
+```
+src/
+  components/
+    ui/           Picture, MagneticButton, Reveal, Marquee, SectionHead,
+                  Accordion, ThemeToggle
+    sections/     ActivityBento, DayOutPanel, NightStayPanel, TrustLedger,
+                  LocationPanel
+    Navbar, Footer, EnquiryModal, Lightbox, StayExplorer, StayDrawer, QuickBar
+  context/        LanguageContext (copy deck + pick), ThemeContext (day/night)
+  data/           content.ts (bilingual copy), accommodations.ts, experiences.ts,
+                  galleryImages.ts, residenceRates.ts, image-manifest.json
+  lib/media.ts    manifest lookup, srcset builders, LQIP
+  pages/          Home, Stay, Experiences, Gallery, Visit
+  styles/         index.css — tokens for both worlds
+```
+
+## Content rules
+
+- **No invented reviews.** The trust section is a verifiable ledger: 25 bighas,
+  Hayward USA filtration, Mushok 6.3 VAT invoices, 50% advance policy, 5 boats,
+  design credit to Tauquir Ahmed & Bipasha Hayat.
+- **No AI-generated resort imagery.** Only photographs from the resort archive.
+- **Rates are labelled as historic references** (couple hotel ৳6,999, water
+  bungalow ৳8,999, day-out menus ৳2,200 / 2,500 / 2,700, conference ৳30,000 per
+  shift). The desk confirms current-season pricing.
+- **Location facts** — ≈41 km from Hazrat Shahjalal International Airport, ≈10 km
+  (≈26 min) from Bhawal National Park, village turn at Rajabari Bazar.
+
+## Accessibility
+
+- `lang` is switched on `<html>` and typography follows the language.
+- Theme switch is a `role="switch"` with `aria-checked`; navigation pills use
+  `aria-current`.
+- Keyboard: Escape closes drawer/modal/lightbox, arrows move through the lightbox.
+- `prefers-reduced-motion` disables reveals, marquee and spring motion.
+- Text tokens meet WCAG AA against their surfaces (`--ink-faint` tuned to 4.85:1
+  on paper and 6.3:1 at night).

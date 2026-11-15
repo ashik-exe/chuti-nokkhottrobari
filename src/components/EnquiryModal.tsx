@@ -1,370 +1,326 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { ArrowUpRight, Check, Phone, X } from 'lucide-react';
+import { clsx } from 'clsx';
 import { useLanguage } from '../context/LanguageContext.tsx';
 import { accommodationsData } from '../data/accommodations.ts';
-import { X, Calendar, Users, Phone, MessageSquare, CheckCircle, Info, ExternalLink } from 'lucide-react';
+import { MagneticButton } from './ui/MagneticButton.tsx';
 
-interface EnquiryModalProps {
+export type EnquiryIntent = 'stay' | 'dayOut' | 'conference' | 'general';
+
+type Props = {
   isOpen: boolean;
   onClose: () => void;
   preselectedRoomId?: string;
-}
+  intent?: EnquiryIntent;
+};
 
-export const EnquiryModal: React.FC<EnquiryModalProps> = ({
-  isOpen,
-  onClose,
-  preselectedRoomId,
-}) => {
-  const { language, t } = useLanguage();
-  const [formData, setFormData] = useState({
-    fullName: '',
+type Errors = Partial<Record<'name' | 'phone', string>>;
+
+const fieldClass =
+  'w-full rounded-xl border border-line bg-paper px-3.5 py-2.5 text-[0.86rem] text-ink placeholder:text-ink-faint/70 outline-none transition-colors focus:border-ember/60';
+
+export const EnquiryModal: React.FC<Props> = ({ isOpen, onClose, preselectedRoomId, intent = 'stay' }) => {
+  const { t, pick } = useLanguage();
+  const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [errors, setErrors] = useState<Errors>({});
+  const [form, setForm] = useState({
+    name: '',
     phone: '',
     email: '',
-    enquiryType: 'stay',
-    roomId: preselectedRoomId || '',
+    type: intent,
+    room: preselectedRoomId ?? '',
     checkIn: '',
     checkOut: '',
     adults: '2',
     children: '0',
     notes: '',
   });
-
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const nameRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (preselectedRoomId) {
-      setFormData(prev => ({ ...prev, roomId: preselectedRoomId, enquiryType: 'stay' }));
-    }
-  }, [preselectedRoomId]);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen) {
-        onClose();
-      }
+    if (!isOpen) return;
+    setSent(false);
+    setSending(false);
+    setErrors({});
+    setForm((f) => ({ ...f, type: intent, room: preselectedRoomId ?? f.room }));
+    const timer = window.setTimeout(() => nameRef.current?.focus(), 280);
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen, intent, preselectedRoomId, onClose]);
 
-  if (!isOpen) return null;
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    // Transparent simulation without claiming fake live inventory
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-    }, 600);
+    const next: Errors = {};
+    if (!form.name.trim()) next.name = t.booking.errorName;
+    if (!/^[0-9+\-\s()]{7,}$/.test(form.phone.trim())) next.phone = t.booking.errorPhone;
+    setErrors(next);
+    if (Object.keys(next).length) return;
+    setSending(true);
+    window.setTimeout(() => {
+      setSending(false);
+      setSent(true);
+    }, 900);
   };
 
-  const handleReset = () => {
-    setIsSubmitted(false);
-    onClose();
-  };
+  const types: { id: EnquiryIntent; label: string }[] = [
+    { id: 'stay', label: t.booking.typeStay },
+    { id: 'dayOut', label: t.booking.typeDayOut },
+    { id: 'conference', label: t.booking.typeConference },
+    { id: 'general', label: t.booking.typeGeneral },
+  ];
 
   return (
-    <div
-      className="fixed inset-0 z-50 overflow-y-auto bg-charcoal/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="modal-title"
-    >
-      <div className="relative bg-warm-ivory w-full max-w-2xl border border-charcoal/20 shadow-2xl overflow-hidden my-8">
-        
-        {/* Architectural Modal Header */}
-        <div className="bg-deep-forest text-warm-ivory px-6 py-5 flex items-start justify-between border-b border-sand/20">
-          <div>
-            <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-sand/80 block mb-1">
-              GUEST RESERVATION DESK
-            </span>
-            <h2 id="modal-title" className={`text-xl sm:text-2xl font-editorial-display font-medium ${
-              language === 'bn' ? 'font-editorial-display' : ''
-            }`}>
-              {t.enquiryForm.modalTitle}
-            </h2>
-          </div>
-          <button
-            onClick={onClose}
-            aria-label="Close modal"
-            className="p-1 text-sand/80 hover:text-warm-ivory focus:outline-none"
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          className="fixed inset-0 z-[90] flex items-end justify-center p-0 sm:items-center sm:p-6"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="enquiry-title"
+        >
+          <div className="absolute inset-0 bg-[#070a14]/60 backdrop-blur-[3px]" onClick={onClose} />
+
+          <motion.div
+            initial={{ y: 40, opacity: 0, scale: 0.99 }}
+            animate={{ y: 0, opacity: 1, scale: 1 }}
+            exit={{ y: 30, opacity: 0, scale: 0.99 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+            className="relative flex max-h-[94vh] w-full max-w-[620px] flex-col overflow-y-auto rounded-t-[1.75rem] border border-line bg-paper-2 shadow-2xl sm:rounded-[1.75rem]"
           >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-
-        {/* Transparent Demo Notice */}
-        <div className="bg-sand/30 border-b border-charcoal/10 px-6 py-2.5 flex items-start gap-2.5 text-xs text-charcoal/80 font-mono">
-          <Info className="w-4 h-4 text-pine-green shrink-0 mt-0.5" />
-          <span>{t.enquiryForm.simulationNotice}</span>
-        </div>
-
-        {/* Modal Form Body */}
-        <div className="p-6 sm:p-8">
-          {isSubmitted ? (
-            <div className="text-center py-6 space-y-5">
-              <div className="w-12 h-12 bg-pine-green/10 text-pine-green rounded-full flex items-center justify-center mx-auto">
-                <CheckCircle className="w-7 h-7" />
-              </div>
-              <h3 className={`text-2xl font-editorial-display font-medium text-deep-forest ${
-                language === 'bn' ? 'font-editorial-display' : ''
-              }`}>
-                {t.enquiryForm.successTitle}
-              </h3>
-              <p className="text-xs sm:text-sm text-charcoal/80 max-w-md mx-auto leading-relaxed">
-                {t.enquiryForm.successMessage}
-              </p>
-
-              {/* Submitted enquiry recap */}
-              <div className="bg-sand/20 border border-charcoal/10 p-4 max-w-md mx-auto text-left text-xs font-mono space-y-1.5 text-charcoal/80">
-                <p><strong>Guest:</strong> {formData.fullName}</p>
-                <p><strong>Phone:</strong> {formData.phone}</p>
-                <p><strong>Schedule:</strong> {formData.checkIn || 'Open'} to {formData.checkOut || 'Open'}</p>
-                <p><strong>Party:</strong> {formData.adults} Adults, {formData.children} Children</p>
-                {formData.roomId && (
-                  <p>
-                    <strong>Residence:</strong>{' '}
-                    {accommodationsData.find(r => r.id === formData.roomId)?.[language === 'bn' ? 'nameBn' : 'nameEn']}
-                  </p>
-                )}
-              </div>
-
-              <div className="pt-2 border-t border-charcoal/10">
-                <p className="text-xs text-charcoal/70 mb-3">
-                  {t.enquiryForm.directContactNotice}
+            <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-line bg-[color:color-mix(in_srgb,var(--paper-2)_92%,transparent)] px-6 py-5 backdrop-blur-md">
+              <div>
+                <h2 id="enquiry-title" className="display text-[1.45rem] leading-tight text-ink">
+                  {t.booking.title}
+                </h2>
+                <p className="mt-1 max-w-sm text-[0.78rem] leading-relaxed text-ink-soft">
+                  {t.booking.subtitle}
                 </p>
-                <div className="flex flex-wrap items-center justify-center gap-3">
-                  <a
-                    href="tel:+8801772224281"
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-deep-forest text-warm-ivory text-xs font-mono uppercase tracking-wider hover:bg-pine-green transition-colors"
-                  >
-                    <Phone className="w-3.5 h-3.5 text-sand" />
-                    <span>01772224281</span>
-                  </a>
-                  <a
-                    href={`https://wa.me/8801772224281?text=Hello,%20I%20would%20like%20to%20enquire%20about%20booking%20at%20Chuti%20Nokkhottobari%20Resort`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 border border-pine-green text-pine-green hover:bg-pine-green/10 text-xs font-mono uppercase tracking-wider transition-colors"
-                  >
-                    <MessageSquare className="w-3.5 h-3.5" />
-                    <span>WhatsApp</span>
-                    <ExternalLink className="w-3 h-3 ml-0.5 opacity-60" />
-                  </a>
-                </div>
               </div>
-
-              <div className="pt-4">
-                <button
-                  onClick={handleReset}
-                  className="px-6 py-2 bg-sand/40 hover:bg-sand/60 text-charcoal text-xs font-mono uppercase tracking-wider transition-colors"
-                >
-                  {t.enquiryForm.close}
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line text-ink-soft transition-colors hover:text-ink"
+                aria-label={t.booking.close}
+              >
+                <X className="h-4 w-4" />
+              </button>
             </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                
-                {/* Full Name */}
-                <div>
-                  <label htmlFor="modal-fullname" className="block text-xs font-mono uppercase tracking-wider text-charcoal/90 mb-1">
-                    {t.enquiryForm.fullName} <span className="text-pine-green">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="modal-fullname"
-                    required
-                    autoComplete="name"
-                    value={formData.fullName}
-                    onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                    placeholder={t.enquiryForm.fullNamePlaceholder}
-                    className="w-full px-3.5 py-2.5 text-sm bg-warm-ivory border border-charcoal/20 focus:border-deep-forest focus:outline-none rounded-none transition-colors"
-                  />
-                </div>
 
-                {/* Phone */}
-                <div>
-                  <label htmlFor="modal-phone" className="block text-xs font-mono uppercase tracking-wider text-charcoal/90 mb-1">
-                    {t.enquiryForm.phone} <span className="text-pine-green">*</span>
-                  </label>
-                  <input
-                    type="tel"
-                    id="modal-phone"
-                    required
-                    autoComplete="tel"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder={t.enquiryForm.phonePlaceholder}
-                    className="w-full px-3.5 py-2.5 text-sm bg-warm-ivory border border-charcoal/20 focus:border-deep-forest focus:outline-none rounded-none transition-colors"
-                  />
-                </div>
-
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                
-                {/* Email */}
-                <div>
-                  <label htmlFor="modal-email" className="block text-xs font-mono uppercase tracking-wider text-charcoal/90 mb-1">
-                    {t.enquiryForm.email}
-                  </label>
-                  <input
-                    type="email"
-                    id="modal-email"
-                    autoComplete="email"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder={t.enquiryForm.emailPlaceholder}
-                    className="w-full px-3.5 py-2.5 text-sm bg-warm-ivory border border-charcoal/20 focus:border-deep-forest focus:outline-none rounded-none transition-colors"
-                  />
-                </div>
-
-                {/* Enquiry Type */}
-                <div>
-                  <label htmlFor="modal-enquiry-type" className="block text-xs font-mono uppercase tracking-wider text-charcoal/90 mb-1">
-                    {t.enquiryForm.enquiryType}
-                  </label>
-                  <select
-                    id="modal-enquiry-type"
-                    value={formData.enquiryType}
-                    onChange={(e) => setFormData({ ...formData, enquiryType: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-sm bg-warm-ivory border border-charcoal/20 focus:border-deep-forest focus:outline-none rounded-none transition-colors"
-                  >
-                    <option value="stay">{t.enquiryForm.typeStay}</option>
-                    <option value="dayout">{t.enquiryForm.typeDayOut}</option>
-                    <option value="conference">{t.enquiryForm.typeConference}</option>
-                    <option value="general">{t.enquiryForm.typeGeneral}</option>
-                  </select>
-                </div>
-
-              </div>
-
-              {/* Preferred Room */}
-              <div>
-                <label htmlFor="modal-room" className="block text-xs font-mono uppercase tracking-wider text-charcoal/90 mb-1">
-                  {t.enquiryForm.preferredRoom}
-                </label>
-                <select
-                  id="modal-room"
-                  value={formData.roomId}
-                  onChange={(e) => setFormData({ ...formData, roomId: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-sm bg-warm-ivory border border-charcoal/20 focus:border-deep-forest focus:outline-none rounded-none transition-colors"
+            {sent ? (
+              <div className="flex flex-col items-center px-6 py-12 text-center">
+                <motion.span
+                  initial={{ scale: 0.6, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ type: 'spring', stiffness: 320, damping: 18 }}
+                  className="grid h-16 w-16 place-items-center rounded-full bg-moss/15 text-moss"
                 >
-                  <option value="">{t.enquiryForm.anyRoom}</option>
-                  {accommodationsData.map((room) => (
-                    <option key={room.id} value={room.id}>
-                      {language === 'bn' ? room.nameBn : room.nameEn}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {/* Dates & Party Count */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div>
-                  <label htmlFor="modal-checkin" className="block text-xs font-mono uppercase tracking-wider text-charcoal/90 mb-1">
-                    {t.enquiryForm.checkIn}
-                  </label>
-                  <input
-                    type="date"
-                    id="modal-checkin"
-                    value={formData.checkIn}
-                    onChange={(e) => setFormData({ ...formData, checkIn: e.target.value })}
-                    className="w-full px-2.5 py-2 text-xs bg-warm-ivory border border-charcoal/20 focus:border-deep-forest focus:outline-none rounded-none font-mono"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="modal-checkout" className="block text-xs font-mono uppercase tracking-wider text-charcoal/90 mb-1">
-                    {t.enquiryForm.checkOut}
-                  </label>
-                  <input
-                    type="date"
-                    id="modal-checkout"
-                    value={formData.checkOut}
-                    onChange={(e) => setFormData({ ...formData, checkOut: e.target.value })}
-                    className="w-full px-2.5 py-2 text-xs bg-warm-ivory border border-charcoal/20 focus:border-deep-forest focus:outline-none rounded-none font-mono"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="modal-adults" className="block text-xs font-mono uppercase tracking-wider text-charcoal/90 mb-1">
-                    {t.enquiryForm.guestsAdults}
-                  </label>
-                  <select
-                    id="modal-adults"
-                    value={formData.adults}
-                    onChange={(e) => setFormData({ ...formData, adults: e.target.value })}
-                    className="w-full px-2.5 py-2 text-xs bg-warm-ivory border border-charcoal/20 focus:border-deep-forest focus:outline-none rounded-none font-mono"
-                  >
-                    {[1, 2, 3, 4, 5, 6, 8, 10, 15, 20].map((num) => (
-                      <option key={num} value={num}>
-                        {num} {num === 1 ? 'Adult' : 'Adults'}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label htmlFor="modal-children" className="block text-xs font-mono uppercase tracking-wider text-charcoal/90 mb-1">
-                    {t.enquiryForm.guestsChildren}
-                  </label>
-                  <select
-                    id="modal-children"
-                    value={formData.children}
-                    onChange={(e) => setFormData({ ...formData, children: e.target.value })}
-                    className="w-full px-2.5 py-2 text-xs bg-warm-ivory border border-charcoal/20 focus:border-deep-forest focus:outline-none rounded-none font-mono"
-                  >
-                    {[0, 1, 2, 3, 4, 5].map((num) => (
-                      <option key={num} value={num}>
-                        {num}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              {/* Notes */}
-              <div>
-                <label htmlFor="modal-notes" className="block text-xs font-mono uppercase tracking-wider text-charcoal/90 mb-1">
-                  {t.enquiryForm.notes}
-                </label>
-                <textarea
-                  id="modal-notes"
-                  rows={2}
-                  value={formData.notes}
-                  onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                  placeholder={t.enquiryForm.notesPlaceholder}
-                  className="w-full px-3.5 py-2 text-sm bg-warm-ivory border border-charcoal/20 focus:border-deep-forest focus:outline-none rounded-none transition-colors resize-none"
-                />
-              </div>
-
-              {/* Submit Buttons */}
-              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-t border-charcoal/10">
+                  <Check className="h-8 w-8" strokeWidth={2.4} />
+                </motion.span>
+                <h3 className="display mt-5 text-[1.5rem] text-ink">{t.booking.successTitle}</h3>
+                <p className="mt-2 max-w-sm text-[0.86rem] leading-relaxed text-ink-soft">
+                  {t.booking.successBody}
+                </p>
                 <a
                   href="tel:+8801772224281"
-                  className="text-xs font-mono text-charcoal/70 hover:text-deep-forest py-2 order-2 sm:order-1"
+                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-ember px-5 py-2.5 text-[0.85rem] font-semibold text-[color:var(--on-ember)]"
                 >
-                  Desk: +880 1772-224281
+                  <Phone className="h-4 w-4" />
+                  {t.booking.callNow} · 01772-224281
                 </a>
-
+                <p className="mt-5 text-[0.68rem] text-ink-faint">{t.booking.demoNote}</p>
                 <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="px-7 py-3.5 bg-deep-forest hover:bg-pine-green text-warm-ivory text-xs font-semibold uppercase tracking-[0.18em] transition-all disabled:opacity-60 order-1 sm:order-2"
+                  type="button"
+                  onClick={onClose}
+                  className="mt-6 text-[0.75rem] font-semibold text-ink-soft underline decoration-line underline-offset-4"
                 >
-                  {isSubmitting ? t.enquiryForm.submitting : t.enquiryForm.submit}
+                  {t.booking.close}
                 </button>
               </div>
+            ) : (
+              <form onSubmit={submit} className="px-6 py-5" noValidate>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <label className="block">
+                    <span className="mb-1.5 block text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-ink-faint">
+                      {t.booking.name}
+                    </span>
+                    <input
+                      ref={nameRef}
+                      className={clsx(fieldClass, errors.name && 'border-ember')}
+                      placeholder={t.booking.namePlaceholder}
+                      value={form.name}
+                      onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      aria-invalid={!!errors.name}
+                    />
+                    {errors.name && <span className="mt-1 block text-[0.68rem] text-ember">{errors.name}</span>}
+                  </label>
+                  <label className="block">
+                    <span className="mb-1.5 block text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-ink-faint">
+                      {t.booking.phone}
+                    </span>
+                    <input
+                      className={clsx(fieldClass, errors.phone && 'border-ember')}
+                      placeholder={t.booking.phonePlaceholder}
+                      inputMode="tel"
+                      value={form.phone}
+                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                      aria-invalid={!!errors.phone}
+                    />
+                    {errors.phone && <span className="mt-1 block text-[0.68rem] text-ember">{errors.phone}</span>}
+                  </label>
+                </div>
 
-            </form>
-          )}
-        </div>
+                <label className="mt-4 block">
+                  <span className="mb-1.5 block text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-ink-faint">
+                    {t.booking.email}
+                  </span>
+                  <input
+                    type="email"
+                    className={fieldClass}
+                    placeholder={t.booking.emailPlaceholder}
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  />
+                </label>
 
-      </div>
-    </div>
+                <fieldset className="mt-4">
+                  <legend className="mb-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-ink-faint">
+                    {t.booking.type}
+                  </legend>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    {types.map((type) => (
+                      <button
+                        key={type.id}
+                        type="button"
+                        onClick={() => setForm({ ...form, type: type.id })}
+                        aria-pressed={form.type === type.id}
+                        className={clsx(
+                          'rounded-xl border px-3 py-2 text-left text-[0.78rem] transition-all duration-300',
+                          form.type === type.id
+                            ? 'border-ember bg-ember-soft font-semibold text-ink'
+                            : 'border-line text-ink-soft hover:border-ember/40',
+                        )}
+                      >
+                        {type.label}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+
+                <label className="mt-4 block">
+                  <span className="mb-1.5 block text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-ink-faint">
+                    {t.booking.room}
+                  </span>
+                  <select
+                    className={fieldClass}
+                    value={form.room}
+                    onChange={(e) => setForm({ ...form, room: e.target.value })}
+                  >
+                    <option value="">{t.booking.anyRoom}</option>
+                    {accommodationsData.map((room) => (
+                      <option key={room.id} value={room.id}>
+                        {pick(room.nameEn, room.nameBn)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  <label className="block">
+                    <span className="mb-1.5 block text-[0.62rem] font-semibold uppercase tracking-[0.1em] text-ink-faint">
+                      {t.booking.checkIn}
+                    </span>
+                    <input
+                      type="date"
+                      className={fieldClass}
+                      value={form.checkIn}
+                      onChange={(e) => setForm({ ...form, checkIn: e.target.value })}
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="mb-1.5 block text-[0.62rem] font-semibold uppercase tracking-[0.1em] text-ink-faint">
+                      {t.booking.checkOut}
+                    </span>
+                    <input
+                      type="date"
+                      className={fieldClass}
+                      value={form.checkOut}
+                      onChange={(e) => setForm({ ...form, checkOut: e.target.value })}
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="mb-1.5 block text-[0.62rem] font-semibold uppercase tracking-[0.1em] text-ink-faint">
+                      {t.booking.adults}
+                    </span>
+                    <input
+                      type="number"
+                      min="1"
+                      className={fieldClass}
+                      value={form.adults}
+                      onChange={(e) => setForm({ ...form, adults: e.target.value })}
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="mb-1.5 block text-[0.62rem] font-semibold uppercase tracking-[0.1em] text-ink-faint">
+                      {t.booking.children}
+                    </span>
+                    <input
+                      type="number"
+                      min="0"
+                      className={fieldClass}
+                      value={form.children}
+                      onChange={(e) => setForm({ ...form, children: e.target.value })}
+                    />
+                  </label>
+                </div>
+
+                <label className="mt-4 block">
+                  <span className="mb-1.5 block text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-ink-faint">
+                    {t.booking.notes}
+                  </span>
+                  <textarea
+                    rows={2}
+                    className={clsx(fieldClass, 'resize-none')}
+                    placeholder={t.booking.notesPlaceholder}
+                    value={form.notes}
+                    onChange={(e) => setForm({ ...form, notes: e.target.value })}
+                  />
+                </label>
+
+                <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <MagneticButton
+                    type="submit"
+                    size="lg"
+                    className="w-full sm:w-auto"
+                    disabled={sending}
+                    icon={<ArrowUpRight className="h-4 w-4" />}
+                  >
+                    {sending ? t.booking.sending : t.booking.submit}
+                  </MagneticButton>
+                  <a
+                    href="tel:+8801772224281"
+                    className="inline-flex items-center justify-center gap-2 text-[0.8rem] font-semibold text-ink-soft transition-colors hover:text-ember"
+                  >
+                    <Phone className="h-3.5 w-3.5" />
+                    {t.booking.callNow} · 01772-224281
+                  </a>
+                </div>
+                <p className="mt-4 text-[0.66rem] leading-relaxed text-ink-faint">{t.booking.demoNote}</p>
+              </form>
+            )}
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };

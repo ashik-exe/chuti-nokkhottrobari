@@ -1,0 +1,1384 @@
+{
+  "warm-family-portrait-with-children": {
+    "key": "warm-family-portrait-with-children",
+    "width": 1708,
+    "height": 921,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/warm-family-portrait-with-children-480.avif",
+          "bytes": 11772
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/warm-family-portrait-with-children-768.avif",
+          "bytes": 20872
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/warm-family-portrait-with-children-1100.avif",
+          "bytes": 34347
+        },
+        {
+          "w": 1600,
+          "src": "/images/opt/warm-family-portrait-with-children-1600.avif",
+          "bytes": 55516
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/warm-family-portrait-with-children-480.webp",
+          "bytes": 14124
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/warm-family-portrait-with-children-768.webp",
+          "bytes": 26850
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/warm-family-portrait-with-children-1100.webp",
+          "bytes": 47028
+        },
+        {
+          "w": 1600,
+          "src": "/images/opt/warm-family-portrait-with-children-1600.webp",
+          "bytes": 84868
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACwBACdASoYAA0APwlur0+rpiQiMAgBcCEJZACdH8AgtxkZmfkSc3LJdcxb/qoAAP7vxcn9amvThdRyG9ayiMkKJjHaPB8UpwAyvT6E2VYvXRtQfvCamng2nS7lgJrFvMkWxZa50tSjt0P+PXkbtfdvGdD347rOeUIurU15iHzeWCdqSXmFA8kLzjvOrCVAwfaBnOLkHltC7CyKrzrNZMVqoP0tm2H4AAA="
+  },
+  "cottage-deck-panorama": {
+    "key": "cottage-deck-panorama",
+    "width": 1600,
+    "height": 719,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/cottage-deck-panorama-480.avif",
+          "bytes": 29407
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/cottage-deck-panorama-768.avif",
+          "bytes": 72965
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/cottage-deck-panorama-1100.avif",
+          "bytes": 143531
+        },
+        {
+          "w": 1600,
+          "src": "/images/opt/cottage-deck-panorama-1600.avif",
+          "bytes": 237116
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/cottage-deck-panorama-480.webp",
+          "bytes": 29948
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/cottage-deck-panorama-768.webp",
+          "bytes": 76174
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/cottage-deck-panorama-1100.webp",
+          "bytes": 152826
+        },
+        {
+          "w": 1600,
+          "src": "/images/opt/cottage-deck-panorama-1600.webp",
+          "bytes": 290944
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAACwBACdASoYAAsAPwlurk+rpiQiMAgBcCEJbAC7OUANEEzyLB8Vr204uq4f+4vgAOJ79h65u1vAi7pZYmHx68+X95Pcsz9KxgPk74hZHsT0xpYRz+Oo90pYQx6WNfr2SPcIrL3DKumuR1XqhUPsQOlnpJryF69dizJ862EfiXJ+HWqEpe6Z+Ms10w20EM3Rbor+RNYMJ2EMc/viN4v+iIYAAAA="
+  },
+  "cottage-patio-view": {
+    "key": "cottage-patio-view",
+    "width": 1555,
+    "height": 1037,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/cottage-patio-view-480.avif",
+          "bytes": 15120
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/cottage-patio-view-768.avif",
+          "bytes": 38462
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/cottage-patio-view-1100.avif",
+          "bytes": 73627
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/cottage-patio-view-480.webp",
+          "bytes": 18668
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/cottage-patio-view-768.webp",
+          "bytes": 47862
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/cottage-patio-view-1100.webp",
+          "bytes": 95302
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBACdASoYABAAPwlur0+rpiQiMAgBcCEJYwDE2CFNnmGkYAsCLlP277AA/u6IXcmj2H6XEoE5awelAMH2KCNIEvvrG8elpPUkjXQLbc3olVcJJVW73tmk87q5wuvl8iT0Y3zn396jeJFLrHAIZ7nSETclx5PowAA="
+  },
+  "dining-restaurant-tables": {
+    "key": "dining-restaurant-tables",
+    "width": 1200,
+    "height": 800,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/dining-restaurant-tables-480.avif",
+          "bytes": 14021
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/dining-restaurant-tables-768.avif",
+          "bytes": 26603
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/dining-restaurant-tables-1100.avif",
+          "bytes": 42682
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/dining-restaurant-tables-480.webp",
+          "bytes": 17722
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/dining-restaurant-tables-768.webp",
+          "bytes": 35542
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/dining-restaurant-tables-1100.webp",
+          "bytes": 60468
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABQBACdASoYABAAPwlurk+rpiQiMAgBcCEJYgCdABukZ7L6YoEVrRkcbBAAAPYNIWOSFnUWeWmwuz3kBD2qEExN1/IoBiwjT8qGGWqR6H6vagWg3h6lokad9H0bNngaUDwD+qP/UeCxB3zO7Oj5bzFZoeFOh2197Xl2dznuS/q0FDgCc2gAAA=="
+  },
+  "dining-waterside-restaurant": {
+    "key": "dining-waterside-restaurant",
+    "width": 1200,
+    "height": 800,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/dining-waterside-restaurant-480.avif",
+          "bytes": 17409
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/dining-waterside-restaurant-768.avif",
+          "bytes": 38208
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/dining-waterside-restaurant-1100.avif",
+          "bytes": 65793
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/dining-waterside-restaurant-480.webp",
+          "bytes": 19036
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/dining-waterside-restaurant-768.webp",
+          "bytes": 43274
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/dining-waterside-restaurant-1100.webp",
+          "bytes": 78936
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwAwCdASoYABAAPwlurk+rpiQiMAgBcCEJZQAATLeY+YoQDJPK6JQAAP7vXGbNmYqDUwONSUmNvUBSDSQQOZLTGsYAf+xsQO8QLOLHgUs0TDacTgsixRbTolARAKZ+whWtblRp0/Tms2wnMi1AAAAA"
+  },
+  "event-poolside-party": {
+    "key": "event-poolside-party",
+    "width": 717,
+    "height": 960,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/event-poolside-party-480.avif",
+          "bytes": 22103
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/event-poolside-party-480.webp",
+          "bytes": 28718
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAACQBQCdASoYACAAPwl2r1IrpyQiqA1RcCEJaAC/OYyLygII6YpJrR5oZ7Bju+ObecqvfJbyAAD++E0UmJ+fEpqIcUgV4XCD2glS+Q2WACrDPcYDpvg+pCzvRlhwAck4OGMe8W/jKfCsFxs5mLomhmbw90vSIEFpTVN8l/gQAGh155JVdjy8kSRXQNVa5bAlYY5HL+oShmdjUGqZOnmS/X6ajSnePJGotpdGKRFB9kVge6Ocy6VPOAAA"
+  },
+  "facility-conference-ballroom": {
+    "key": "facility-conference-ballroom",
+    "width": 1200,
+    "height": 550,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/facility-conference-ballroom-480.avif",
+          "bytes": 14989
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/facility-conference-ballroom-768.avif",
+          "bytes": 28912
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/facility-conference-ballroom-1100.avif",
+          "bytes": 47841
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/facility-conference-ballroom-480.webp",
+          "bytes": 17564
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/facility-conference-ballroom-768.webp",
+          "bytes": 36566
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/facility-conference-ballroom-1100.webp",
+          "bytes": 63310
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQBACdASoYAAsAPwlur0+rpiQiMAgBcCEJYgC2yCHo5olRZSdqJe6SgAD+sK7gIG5Iayc74ZLCaw5Ac3ry1uKdRdapSCBZ/XdLho65LxZHw5aJgpP3GSRm8CJtMfSQIZUnHEl7MEw0AjbOaQQzpSXjyn5w9ix7joAAAA=="
+  },
+  "facility-kids-zone": {
+    "key": "facility-kids-zone",
+    "width": 1200,
+    "height": 800,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/facility-kids-zone-480.avif",
+          "bytes": 14357
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/facility-kids-zone-768.avif",
+          "bytes": 26502
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/facility-kids-zone-1100.avif",
+          "bytes": 42332
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/facility-kids-zone-480.webp",
+          "bytes": 18002
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/facility-kids-zone-768.webp",
+          "bytes": 35208
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/facility-kids-zone-1100.webp",
+          "bytes": 57966
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADQAwCdASoYABAAPwlur0+rpiQiMAgBcCEJYgC7AywBOXw8N+3m5sgA/i/ebvwnyb/d39zB7RgKQBG3IrjB6lRK9jhGmtDhcRkJXmJq5l4xmIzfw20qDiMYASvCb/FsXwFbtjr/Hjv+k1L3Bti8uDePPAGXOIykEM0/WfG4gaeI5vXtDadTkYJ6QGs3k7KNBeIJLQzfhFoAAA=="
+  },
+  "facility-reception-interior": {
+    "key": "facility-reception-interior",
+    "width": 1200,
+    "height": 800,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/facility-reception-interior-480.avif",
+          "bytes": 13591
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/facility-reception-interior-768.avif",
+          "bytes": 26938
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/facility-reception-interior-1100.avif",
+          "bytes": 45444
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/facility-reception-interior-480.webp",
+          "bytes": 16200
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/facility-reception-interior-768.webp",
+          "bytes": 34150
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/facility-reception-interior-1100.webp",
+          "bytes": 60666
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAQBACdASoYABAAPwl+s1GrqSSisAgBcCEJYwDG9CG7Qw77/TlPUMzY8AD+8MjYvsdoJzicJVqdZQS0CUWsp8zNym+thRvTHQXxM0KlP2szsTO9OMpBIa0H8doQpo0eZZRTTw9kpVB/EeE0mWqG7ghOoyyeivRX4A9a020RKms0Va/i8FU4AAAA"
+  },
+  "facility-reception-lounge": {
+    "key": "facility-reception-lounge",
+    "width": 1200,
+    "height": 800,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/facility-reception-lounge-480.avif",
+          "bytes": 22384
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/facility-reception-lounge-768.avif",
+          "bytes": 45032
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/facility-reception-lounge-1100.avif",
+          "bytes": 74285
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/facility-reception-lounge-480.webp",
+          "bytes": 25740
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/facility-reception-lounge-768.webp",
+          "bytes": 54876
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/facility-reception-lounge-1100.webp",
+          "bytes": 96242
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAABwBACdASoYABAAPwlurk+rpiQiMAgBcCEJQBdgA+wgnupZODeVpwAr3TXCgAD+0dwM9RZ0qYCj719OgqrmmCZOUJjbVkrrNdRJMEYzBkHGz0NHeU7GZFd9CA3dVLs7T8gFAS0YlwF3YgVlpc/o15+X1Iz9FQyfN303UkfNhJ/wUXgpquAE6vViiSramsgwf5OLtg41T8Z3BAyZzu1u2sp778fhhqeLUvuv97liQzgAAA=="
+  },
+  "facility-restaurant-interior": {
+    "key": "facility-restaurant-interior",
+    "width": 1200,
+    "height": 800,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/facility-restaurant-interior-480.avif",
+          "bytes": 13394
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/facility-restaurant-interior-768.avif",
+          "bytes": 24005
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/facility-restaurant-interior-1100.avif",
+          "bytes": 37572
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/facility-restaurant-interior-480.webp",
+          "bytes": 16066
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/facility-restaurant-interior-768.webp",
+          "bytes": 30710
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/facility-restaurant-interior-1100.webp",
+          "bytes": 51254
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBACdASoYABAAPwlur0+rpiQiMAgBcCEJQBOkC5hItQrRgafX8g6mroAA++uq4WWaSIYbTfhfVeRVzizyBesIEsq6BHtExbhX7OAvKe3G4mWGbZ31Bujp2oO+Zgxaw1xWdc3y1qoN4mW52lNjqW1DMZEzmKRju3k/UQUkyd27KD1Fn1fD0jE1fpheLgAA"
+  },
+  "facility-restaurant-patio": {
+    "key": "facility-restaurant-patio",
+    "width": 1200,
+    "height": 799,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/facility-restaurant-patio-480.avif",
+          "bytes": 20369
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/facility-restaurant-patio-768.avif",
+          "bytes": 38512
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/facility-restaurant-patio-1100.avif",
+          "bytes": 59960
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/facility-restaurant-patio-480.webp",
+          "bytes": 23992
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/facility-restaurant-patio-768.webp",
+          "bytes": 47900
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/facility-restaurant-patio-1100.webp",
+          "bytes": 78214
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBACdASoYABAAPwlur0+rpiQiMAgBcCEJZACdMoACPbkjRWjQeAUfp4Y8AAD7h0vmXfrQXU9KdwNiLrVZK5VuFyDsco8B319gZDO6QDJs1k0FPeT5YQB861QVqFfgqykmz2TO4dQv89DTHr4iNqINHm3dSr0hTxlwpQqmv8aCnTxw8b/+UryCQUIjJPrfzeAAAA=="
+  },
+  "facility-swimming-pool": {
+    "key": "facility-swimming-pool",
+    "width": 1900,
+    "height": 200,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/facility-swimming-pool-480.avif",
+          "bytes": 6055
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/facility-swimming-pool-768.avif",
+          "bytes": 12385
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/facility-swimming-pool-1100.avif",
+          "bytes": 20531
+        },
+        {
+          "w": 1600,
+          "src": "/images/opt/facility-swimming-pool-1600.avif",
+          "bytes": 32880
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/facility-swimming-pool-480.webp",
+          "bytes": 6110
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/facility-swimming-pool-768.webp",
+          "bytes": 13326
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/facility-swimming-pool-1100.webp",
+          "bytes": 23406
+        },
+        {
+          "w": 1600,
+          "src": "/images/opt/facility-swimming-pool-1600.webp",
+          "bytes": 40174
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBACdASoYAAMALs2EwmEjq6uri4DMS2AE6ZQjgb0ABnZu9mLiVXeiIAD+3P5pciBngZjFE8gB4D5YiQR6kd38kMBwrkzUcLEF0G/vn4luYOGiPtDwF2erVO71wShRL62mZtJ4QAA="
+  },
+  "founders-family-portrait": {
+    "key": "founders-family-portrait",
+    "width": 1708,
+    "height": 921,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/founders-family-portrait-480.avif",
+          "bytes": 11772
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/founders-family-portrait-768.avif",
+          "bytes": 20872
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/founders-family-portrait-1100.avif",
+          "bytes": 34347
+        },
+        {
+          "w": 1600,
+          "src": "/images/opt/founders-family-portrait-1600.avif",
+          "bytes": 55516
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/founders-family-portrait-480.webp",
+          "bytes": 14124
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/founders-family-portrait-768.webp",
+          "bytes": 26850
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/founders-family-portrait-1100.webp",
+          "bytes": 47028
+        },
+        {
+          "w": 1600,
+          "src": "/images/opt/founders-family-portrait-1600.webp",
+          "bytes": 84868
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACwBACdASoYAA0APwlur0+rpiQiMAgBcCEJZACdH8AgtxkZmfkSc3LJdcxb/qoAAP7vxcn9amvThdRyG9ayiMkKJjHaPB8UpwAyvT6E2VYvXRtQfvCamng2nS7lgJrFvMkWxZa50tSjt0P+PXkbtfdvGdD347rOeUIurU15iHzeWCdqSXmFA8kLzjvOrCVAwfaBnOLkHltC7CyKrzrNZMVqoP0tm2H4AAA="
+  },
+  "founders-tauquir-bipasha": {
+    "key": "founders-tauquir-bipasha",
+    "width": 1708,
+    "height": 921,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/founders-tauquir-bipasha-480.avif",
+          "bytes": 11381
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/founders-tauquir-bipasha-768.avif",
+          "bytes": 20448
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/founders-tauquir-bipasha-1100.avif",
+          "bytes": 33822
+        },
+        {
+          "w": 1600,
+          "src": "/images/opt/founders-tauquir-bipasha-1600.avif",
+          "bytes": 55530
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/founders-tauquir-bipasha-480.webp",
+          "bytes": 13736
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/founders-tauquir-bipasha-768.webp",
+          "bytes": 26634
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/founders-tauquir-bipasha-1100.webp",
+          "bytes": 46938
+        },
+        {
+          "w": 1600,
+          "src": "/images/opt/founders-tauquir-bipasha-1600.webp",
+          "bytes": 83384
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABwBACdASoYAA0APwlur0+rpiQiMAgBcCEJZACdIExgshkZmcfDpYjo4W77AAD+78XJ/WpIpHXUchvWnTrM5C5IdmJUvyzebrgdQcAyltNvocPS9+FQsFzAjnloaYxq1Tv+Vh9F+lCDefmjFGYl8sfjf++tEJYF7Cj/+MHqKnF2abCEy1lbhP9CgW3yQEFurwg56ZYsQEAZLUorAiSZc7/i2gplUAAA"
+  },
+  "hero-water-cottages-opt": {
+    "key": "hero-water-cottages-opt",
+    "width": 2400,
+    "height": 1600,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/hero-water-cottages-opt-480.avif",
+          "bytes": 40983
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/hero-water-cottages-opt-768.avif",
+          "bytes": 95911
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/hero-water-cottages-opt-1100.avif",
+          "bytes": 165945
+        },
+        {
+          "w": 1600,
+          "src": "/images/opt/hero-water-cottages-opt-1600.avif",
+          "bytes": 289512
+        },
+        {
+          "w": 2000,
+          "src": "/images/opt/hero-water-cottages-opt-2000.avif",
+          "bytes": 400236
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/hero-water-cottages-opt-480.webp",
+          "bytes": 41812
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/hero-water-cottages-opt-768.webp",
+          "bytes": 95958
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/hero-water-cottages-opt-1100.webp",
+          "bytes": 177434
+        },
+        {
+          "w": 1600,
+          "src": "/images/opt/hero-water-cottages-opt-1600.webp",
+          "bytes": 334544
+        },
+        {
+          "w": 2000,
+          "src": "/images/opt/hero-water-cottages-opt-2000.webp",
+          "bytes": 488312
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAABwBACdASoYABAAPwlurk+rpiQiMAgBcCEJYwC/P3gN0APX6hAlpSfUBnXKCAD9m/3L6Stp4j4uT0abp9z+FNYMfHEmZsvl1iZM40totIxHWjRvUYbBTBR2Ietu5U7EvToLOczU01Bz9pUC3w4tDaWp06kZlUyaAgNgf5TCPk3G5kPYfBOtQthRjYt3gvcAAAA="
+  },
+  "hero-water-cottages": {
+    "key": "hero-water-cottages",
+    "width": 5184,
+    "height": 3456,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/hero-water-cottages-480.avif",
+          "bytes": 41389
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/hero-water-cottages-768.avif",
+          "bytes": 96443
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/hero-water-cottages-1100.avif",
+          "bytes": 171953
+        },
+        {
+          "w": 1600,
+          "src": "/images/opt/hero-water-cottages-1600.avif",
+          "bytes": 288015
+        },
+        {
+          "w": 2000,
+          "src": "/images/opt/hero-water-cottages-2000.avif",
+          "bytes": 383486
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/hero-water-cottages-480.webp",
+          "bytes": 41888
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/hero-water-cottages-768.webp",
+          "bytes": 95358
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/hero-water-cottages-1100.webp",
+          "bytes": 172238
+        },
+        {
+          "w": 1600,
+          "src": "/images/opt/hero-water-cottages-1600.webp",
+          "bytes": 310448
+        },
+        {
+          "w": 2000,
+          "src": "/images/opt/hero-water-cottages-2000.webp",
+          "bytes": 436236
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAwBACdASoYABAAPwlurk+rpiQiMAgBcCEJYwC/P3gN0APX6gVbwOTRTOAA/Zv9y+kraeI+Lk9Gm6fc/hTWDHxxJmbL5dYmTONLaLSMKT73ZH22bfp0nhiRBenj9QyLN20ku3AYPgVVtd/BMh3k4FovAraHZnpjP7M7vhsyZm3vjr3D+H3lLaIDhFGrqGSsaAA="
+  },
+  "lake-walkway-cottages": {
+    "key": "lake-walkway-cottages",
+    "width": 2691,
+    "height": 1625,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/lake-walkway-cottages-480.avif",
+          "bytes": 22089
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/lake-walkway-cottages-768.avif",
+          "bytes": 50951
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/lake-walkway-cottages-1100.avif",
+          "bytes": 93003
+        },
+        {
+          "w": 1600,
+          "src": "/images/opt/lake-walkway-cottages-1600.avif",
+          "bytes": 148419
+        },
+        {
+          "w": 2000,
+          "src": "/images/opt/lake-walkway-cottages-2000.avif",
+          "bytes": 188095
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/lake-walkway-cottages-480.webp",
+          "bytes": 26094
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/lake-walkway-cottages-768.webp",
+          "bytes": 61372
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/lake-walkway-cottages-1100.webp",
+          "bytes": 110898
+        },
+        {
+          "w": 1600,
+          "src": "/images/opt/lake-walkway-cottages-1600.webp",
+          "bytes": 187566
+        },
+        {
+          "w": 2000,
+          "src": "/images/opt/lake-walkway-cottages-2000.webp",
+          "bytes": 243866
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQAwCdASoYAA8APwlur0+rpiQiMAgBcCEJYgAAW41cRQE+GhLKHEAA/uvriBowptym3SPCwQx+t7CDqCJ+sQ53C5pJ75JOAf7+0bzUkEEy92w/IJRWmPJ99p5nRDIl7a2ubi62yhe0/rizBJn9Ey4UwWfaSkAA"
+  },
+  "lakefront-cottage-reflection": {
+    "key": "lakefront-cottage-reflection",
+    "width": 1555,
+    "height": 1037,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/lakefront-cottage-reflection-480.avif",
+          "bytes": 36535
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/lakefront-cottage-reflection-768.avif",
+          "bytes": 92193
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/lakefront-cottage-reflection-1100.avif",
+          "bytes": 177626
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/lakefront-cottage-reflection-480.webp",
+          "bytes": 37740
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/lakefront-cottage-reflection-768.webp",
+          "bytes": 97886
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/lakefront-cottage-reflection-1100.webp",
+          "bytes": 196558
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBACdASoYABAAPwlurk+rpiQiMAgBcCEJYgC2yB7FOVqn2/DuhbqvkRAA/nyDmZZsbQSMxAw9NDQqlAWna6UflQbeXireQ3Vo1bpTv5jMDj9zelvMm8aUbXzedUSW9Q0lwMT0BHmcEmCJku46x94+yn7UMbF5c+hNgS5e4KKEpoBerLIY05GsgV8B0gAA"
+  },
+  "nature-canopy-resort": {
+    "key": "nature-canopy-resort",
+    "width": 1555,
+    "height": 1037,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/nature-canopy-resort-480.avif",
+          "bytes": 34889
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/nature-canopy-resort-768.avif",
+          "bytes": 82743
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/nature-canopy-resort-1100.avif",
+          "bytes": 136501
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/nature-canopy-resort-480.webp",
+          "bytes": 38132
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/nature-canopy-resort-768.webp",
+          "bytes": 91742
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/nature-canopy-resort-1100.webp",
+          "bytes": 162526
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABwBACdASoYABAAPwlur0+rpiQiMAgBcCEJagCdMoAlvxQK1tIxY/vz7zzxxAD+400d/WpTbNxPu2FG976eajS2Qmks8juk1M+TTAQA7Zrtm6nX9t70r5Xj0b22Kc10wzUOP52nAbifkyDFhh5MEgb3urUGxAn+7DJ3JEuLEWE8lLXwZP5OlxVCntXr+H1Q/XEhPUAA"
+  },
+  "recreation-billiards": {
+    "key": "recreation-billiards",
+    "width": 960,
+    "height": 640,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/recreation-billiards-480.avif",
+          "bytes": 8023
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/recreation-billiards-768.avif",
+          "bytes": 13771
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/recreation-billiards-480.webp",
+          "bytes": 10398
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/recreation-billiards-768.webp",
+          "bytes": 19992
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAACwBACdASoYABAAPwlur0+rpiQiMAgBcCEJbACdMoMYJn/AW8AsSPqVGV/+Gu4AAM4kiZB+Tf8cajBkqPtfuZqrcdZoFsLJMtk++O+tA8452ZRzztuPV4RwpkhH/2+VMbRS6u6DZGmZ65/HdutUMfeL8F0CL3LGyoOZq5FLBvpJGAPpsEd1Qxg+Bzzj87dmCq6HH2s//w0Pao395Tff4K5Bp6j5R/jrH/9jdVzP5MZ/5t6/GqXJa6gA"
+  },
+  "recreation-boating-lake": {
+    "key": "recreation-boating-lake",
+    "width": 1900,
+    "height": 200,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/recreation-boating-lake-480.avif",
+          "bytes": 1796
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/recreation-boating-lake-768.avif",
+          "bytes": 3039
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/recreation-boating-lake-1100.avif",
+          "bytes": 4684
+        },
+        {
+          "w": 1600,
+          "src": "/images/opt/recreation-boating-lake-1600.avif",
+          "bytes": 7212
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/recreation-boating-lake-480.webp",
+          "bytes": 2024
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/recreation-boating-lake-768.webp",
+          "bytes": 3922
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/recreation-boating-lake-1100.webp",
+          "bytes": 6490
+        },
+        {
+          "w": 1600,
+          "src": "/images/opt/recreation-boating-lake-1600.webp",
+          "bytes": 10938
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAwAwCdASoYAAMALs2EwmEjq6uri4DMS0gABbVUzXAu1MgAAP73d/v03LRx7xFtVpr/yoDvzQoYm3ymuAAAAA=="
+  },
+  "recreation-table-tennis": {
+    "key": "recreation-table-tennis",
+    "width": 960,
+    "height": 642,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/recreation-table-tennis-480.avif",
+          "bytes": 9420
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/recreation-table-tennis-768.avif",
+          "bytes": 27365
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/recreation-table-tennis-480.webp",
+          "bytes": 16038
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/recreation-table-tennis-768.webp",
+          "bytes": 47318
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoYABAAPwlMvVmroqekmAFwIQlkALEeN6wAKTBqVjcpywBYAPa+tKHtVbkkf1SuPvWTDv3xqu7BQzjYkZ4AVir+jqt8/HNfpC10Pvu4mdIiEE6toms3EQvYn/8cRyBjUW1rfkyhDX89gyiH0FlvBwDOhphLrSwLAAA="
+  },
+  "resort-landscape-banner": {
+    "key": "resort-landscape-banner",
+    "width": 1555,
+    "height": 1037,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/resort-landscape-banner-480.avif",
+          "bytes": 24411
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/resort-landscape-banner-768.avif",
+          "bytes": 49513
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/resort-landscape-banner-1100.avif",
+          "bytes": 78706
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/resort-landscape-banner-480.webp",
+          "bytes": 28762
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/resort-landscape-banner-768.webp",
+          "bytes": 61078
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/resort-landscape-banner-1100.webp",
+          "bytes": 103288
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAADwBACdASoYABAAPwlur0+rpiQiMAgBcCEJbACdMoBOACj2najisCKi71+pUDkgmgAA/pUAmACRz7Zeczu4jS3KrjU3CghVQQCAX08CSmWetPn50/pbSAGGOBSuwotFLBCSBpy57BabySp599RkmL8Z0ttilGfGj30AZSwEZDhT7D3NHPQ4sNhMQdWZkxawwIntMALHN5Nm/mw3E4IOlgpvgK73hw5kHMrNCcqPU4Y3wAAA"
+  },
+  "room-couple-regular": {
+    "key": "room-couple-regular",
+    "width": 1200,
+    "height": 734,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/room-couple-regular-480.avif",
+          "bytes": 20979
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/room-couple-regular-768.avif",
+          "bytes": 43739
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/room-couple-regular-1100.avif",
+          "bytes": 79280
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/room-couple-regular-480.webp",
+          "bytes": 23894
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/room-couple-regular-768.webp",
+          "bytes": 53412
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/room-couple-regular-1100.webp",
+          "bytes": 100078
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAADQAwCdASoYAA8APwlur0+rpiQiMAgBcCEJYgCdAAsPp0+ZBbxkngAA+NFipMS0HM0x6J1IhsF4FMJkXaxdcvFkmlIhjhQwVWuAh3eOyJuGAExit1W5hnXQ+gtR8V3HY1WGI+DvORO/B88MI1aBkJDxegFHL1TSTApmNUWwt5ArMKx8QMGEBn2Gtc/3GQ0TLoqwVDw8AAA="
+  },
+  "room-hotel-couple-regular": {
+    "key": "room-hotel-couple-regular",
+    "width": 1200,
+    "height": 900,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/room-hotel-couple-regular-480.avif",
+          "bytes": 7163
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/room-hotel-couple-regular-768.avif",
+          "bytes": 13044
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/room-hotel-couple-regular-1100.avif",
+          "bytes": 21546
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/room-hotel-couple-regular-480.webp",
+          "bytes": 10468
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/room-hotel-couple-regular-768.webp",
+          "bytes": 19784
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/room-hotel-couple-regular-1100.webp",
+          "bytes": 32778
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAADwBACdASoYABIAPwl4slMrpySiqAqpcCEJbAC7MyGBOEKShdooW3rpSqYg9ERtvQAA/ae15W0xue4VUkUNt0tAwnogcZXbmeQOWz5QIlH3G12L+TwkoznaDxEn1FH/kB7WNvH0WQJhVY6jayMRW/N39le48qZ5YhwcgQG/K/mLP3MN7LeJ4+SWrDUKNwdVOgn8YWUpW7ahUDh1nu6gGogAAAA="
+  },
+  "room-hotel-deluxe-couple": {
+    "key": "room-hotel-deluxe-couple",
+    "width": 1200,
+    "height": 900,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/room-hotel-deluxe-couple-480.avif",
+          "bytes": 18845
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/room-hotel-deluxe-couple-768.avif",
+          "bytes": 36898
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/room-hotel-deluxe-couple-1100.avif",
+          "bytes": 56836
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/room-hotel-deluxe-couple-480.webp",
+          "bytes": 22736
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/room-hotel-deluxe-couple-768.webp",
+          "bytes": 45340
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/room-hotel-deluxe-couple-1100.webp",
+          "bytes": 73296
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAACQBQCdASoYABIAPwl2r1Grp6QisBgIAXAhCWgArDlBOATwAAgY3h9UmL9bzqKAxlrUlNUk8AD+hk7edzXEyJTE+u04S9+44EEMNBj2cFk/Od/7ZHgu+xvukFG9z7sTFP0AdfWwBj5h1tQ2WbEfxoqUjBVs3cJVuRNxX6KfMjwuT3YljKUhuqnpAItD+TyRTDTCOZS/Tybk+NHwgPTAoQAA"
+  },
+  "room-hotel-twin-regular": {
+    "key": "room-hotel-twin-regular",
+    "width": 1200,
+    "height": 900,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/room-hotel-twin-regular-480.avif",
+          "bytes": 11680
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/room-hotel-twin-regular-768.avif",
+          "bytes": 20575
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/room-hotel-twin-regular-1100.avif",
+          "bytes": 30978
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/room-hotel-twin-regular-480.webp",
+          "bytes": 14590
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/room-hotel-twin-regular-768.webp",
+          "bytes": 26798
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/room-hotel-twin-regular-1100.webp",
+          "bytes": 42566
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAQBQCdASoYABIAPwl2tlKrpyUiqAqpcCEJYgCxHuiBXDHlABDD6K2CLVQbzsMZg8mgAP5hWOmTl1L0fx2R8UAkdM4yVIi1J4snIAmDUrhDm3/fm6BuyKheBkjFHRSdD8OY0rtqit4j7I8FeQTwxUX8AxRu01lfbLMd2Sk+HmrqusDEIGEzHl5T/rriXR/tj3bFEoH8HY+jjYt/WJIrb7DwSAAAAA=="
+  },
+  "serene-resort-pathway": {
+    "key": "serene-resort-pathway",
+    "width": 1283,
+    "height": 737,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/serene-resort-pathway-480.avif",
+          "bytes": 20857
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/serene-resort-pathway-768.avif",
+          "bytes": 45194
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/serene-resort-pathway-1100.avif",
+          "bytes": 79533
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/serene-resort-pathway-480.webp",
+          "bytes": 23992
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/serene-resort-pathway-768.webp",
+          "bytes": 54978
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/serene-resort-pathway-1100.webp",
+          "bytes": 99558
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACwAwCdASoYAA4APwlurk+rpiQiMAgBcCEJZQAAJq/8hXIMr2/NQAD+J6oLIqtryUVISzsmdiCip4j0s5cQxqgsruvlx1Hi5ia2F3NG8Ty2Gg0l00+HlbU0BL8IP3zHmck1n8dcJlThOeZZ7+gUiBImsVQ+GCz8GiiO1W1g3J/p5g/wUSpQAA=="
+  },
+  "water-reflections-twilight": {
+    "key": "water-reflections-twilight",
+    "width": 1555,
+    "height": 1037,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/water-reflections-twilight-480.avif",
+          "bytes": 19764
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/water-reflections-twilight-768.avif",
+          "bytes": 36799
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/water-reflections-twilight-1100.avif",
+          "bytes": 58428
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/water-reflections-twilight-480.webp",
+          "bytes": 22168
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/water-reflections-twilight-768.webp",
+          "bytes": 44486
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/water-reflections-twilight-1100.webp",
+          "bytes": 76218
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABwBACdASoYABAAPwlurk+rpiQiMAgBcCEJZgC+SYzG5URFBRYkcujgerE8AAD+2qelaeINWPRkwcxCvXuwAiQf8aTOD4i68GA7s6+Q6Ka2tiRV17AXZ0qAZYwhMCJvEYDBOsNZkaR6iHoAVfeBfsRYKY1m+jE0Fn9/1/ctZBGxBhfBZsoO9cv2RuLtOf82L35WUCYgDwHe1D8ewsHJ5WxhklDo152fw2M1u19eAAA="
+  },
+  "wooden-bridge-lake": {
+    "key": "wooden-bridge-lake",
+    "width": 1555,
+    "height": 1037,
+    "sources": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/opt/wooden-bridge-lake-480.avif",
+          "bytes": 10057
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/wooden-bridge-lake-768.avif",
+          "bytes": 20212
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/wooden-bridge-lake-1100.avif",
+          "bytes": 33109
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/opt/wooden-bridge-lake-480.webp",
+          "bytes": 12420
+        },
+        {
+          "w": 768,
+          "src": "/images/opt/wooden-bridge-lake-768.webp",
+          "bytes": 26310
+        },
+        {
+          "w": 1100,
+          "src": "/images/opt/wooden-bridge-lake-1100.webp",
+          "bytes": 46046
+        }
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwBACdASoYABAAPwlur0+rpiQiMAgBcCEJYwAAW6mlmsuN8ZyCRboktAAA/vKbQ8BjLziNR5ZGLeSN6ydiZrRCaKjuVk+Ga5/pdw+N73/S/fuuMMRCdvrKIpkhHOkNRFPLWkD2KXkS/PRcIIDgAA=="
+  }
+}

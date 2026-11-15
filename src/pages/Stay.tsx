@@ -1,233 +1,142 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { ArrowUpRight, BedDouble, Clock, Users } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext.tsx';
-import {
-  accommodationsData,
-  accommodationCategories,
-  type RoomItem
-} from '../data/accommodations.ts';
-import {
-  Users,
-  Bed,
-  Maximize2,
-  Eye,
-  Check,
-  CalendarCheck,
-  Clock,
-  Info,
-  ShieldCheck,
-  Image as ImageIcon
-} from 'lucide-react';
+import { accommodationsData, accommodationCategories } from '../data/accommodations.ts';
+import { residenceRates } from '../data/residenceRates.ts';
+import { StayExplorer } from '../components/StayExplorer.tsx';
+import { TrustLedger } from '../components/sections/TrustLedger.tsx';
+import { SectionHead } from '../components/ui/SectionHead.tsx';
+import { Reveal } from '../components/ui/Reveal.tsx';
+import { MagneticButton } from '../components/ui/MagneticButton.tsx';
 
-interface StayProps {
-  onOpenEnquiry: (roomId?: string) => void;
-  onOpenLightboxWithImage: (src: string, titleEn: string, titleBn: string) => void;
-}
+type Props = { onOpenEnquiry: (roomId?: string) => void };
 
-export const Stay: React.FC<StayProps> = ({ onOpenEnquiry, onOpenLightboxWithImage }) => {
-  const { language } = useLanguage();
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
-
-  const filteredRooms = selectedCategory === 'all'
-    ? accommodationsData
-    : accommodationsData.filter(r => r.category === selectedCategory);
+export const Stay: React.FC<Props> = ({ onOpenEnquiry }) => {
+  const { t, pick } = useLanguage();
 
   return (
-    <div className="w-full pt-28 sm:pt-36 pb-24 bg-warm-ivory text-charcoal">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Page Header */}
-        <div className="max-w-3xl mb-10 sm:mb-14">
-          <span className="text-xs font-semibold tracking-widest uppercase text-pine-green block mb-2">
-            {language === 'bn' ? 'আবাসন ও জলকুটির সংগ্রহ' : 'ACCOMMODATIONS & RESIDENCES'}
-          </span>
-          <h1 className={`text-3xl sm:text-5xl font-display font-medium text-deep-forest leading-tight mb-4 ${
-            language === 'bn' ? 'font-bengali-display' : ''
-          }`}>
-            {language === 'bn'
-              ? 'লেকের স্নিগ্ধ জল আর শালবনের বুকে নিভৃত ঠিকানা'
-              : 'Sanctuaries Crafted in Timber, Stone & Natural Light'}
-          </h1>
-          <p className="text-sm sm:text-base text-charcoal/80 font-light leading-relaxed">
-            {language === 'bn'
-              ? 'লেকের শান্ত জলের ওপর কাঠের ঐতিহ্যবাহী জলকুটির, আধুনিক হোটেল কমপ্লেক্সের সাজানো কক্ষ কিংবা পরিবারের জন্য সম্পূর্ণ নিরিবিলি ফ্যামিলি বাংলো—আপনার পছন্দের আবাসন বেছে নিন।'
-              : 'Choose between our hallmark timber water bungalows suspended directly over the resort lagoon, or modern comfort inside the hotel complex and secluded private family bungalows.'}
-          </p>
+    <div>
+      {/* Page head */}
+      <section className="border-b border-line bg-paper-2/40 pb-12 pt-32 md:pb-16 md:pt-40">
+        <div className="mx-auto w-full max-w-[1400px] px-5 md:px-8">
+          <SectionHead
+            eyebrow={t.stays.eyebrow}
+            title={
+              <>
+                {t.stays.title}
+                <span className="italic text-ember">.</span>
+              </>
+            }
+            lede={t.stays.lede}
+          />
+          <div className="mt-9 grid gap-4 sm:grid-cols-3">
+            {[
+              { icon: Clock, label: t.stays.drawer.timing, value: t.nightStay.timing },
+              { icon: Users, label: t.quickBar.guests, value: pick('1 – 10 per residence', 'প্রতি আবাসনে ১ – ১০ জন') },
+              { icon: BedDouble, label: t.stays.priceFrom, value: t.nightStay.tiers[0].price },
+            ].map((item, i) => (
+              <Reveal key={item.label} delay={i * 0.05} className="rounded-2xl border border-line bg-paper px-4 py-3.5">
+                <p className="flex items-center gap-1.5 text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-ink-faint">
+                  <item.icon className="h-3 w-3 text-ember" />
+                  {item.label}
+                </p>
+                <p className="mt-1.5 text-[0.82rem] font-medium leading-snug text-ink">{item.value}</p>
+              </Reveal>
+            ))}
+          </div>
         </div>
+      </section>
 
-        {/* Category Filters */}
-        <div className="flex flex-wrap items-center gap-2 mb-12 border-b border-sand/40 pb-4">
-          {accommodationCategories.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setSelectedCategory(cat.id)}
-              className={`px-4 py-2 rounded-sm text-xs font-semibold uppercase tracking-wider transition-all ${
-                selectedCategory === cat.id
-                  ? 'bg-deep-forest text-warm-ivory shadow-sm'
-                  : 'bg-sand/20 text-charcoal/80 hover:bg-sand/40 border border-sand/40'
-              }`}
-            >
-              {language === 'bn' ? cat.nameBn : cat.nameEn}
-            </button>
-          ))}
-        </div>
+      {/* Explorer */}
+      <section className="mx-auto w-full max-w-[1400px] px-5 py-14 md:px-8 md:py-20">
+        <StayExplorer onEnquire={onOpenEnquiry} />
+        <p className="mt-8 max-w-2xl text-[0.72rem] leading-relaxed text-ink-faint">{t.stays.priceNote}</p>
+      </section>
 
-        {/* Detailed Room Presentations */}
-        <div className="space-y-16 sm:space-y-20">
-          {filteredRooms.map((room: RoomItem, index: number) => {
-            const isReversed = index % 2 === 1;
+      {/* Rate sheet */}
+      <section className="border-y border-line bg-paper-2/40">
+        <div className="mx-auto w-full max-w-[1400px] px-5 py-16 md:px-8 md:py-20">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow mb-2">{t.stays.priceFrom}</p>
+              <h2 className="display text-[clamp(1.5rem,3vw,2.2rem)] text-ink">{t.stays.drawer.rateTitle}</h2>
+            </div>
+            <span className="rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-[0.56rem] font-bold uppercase tracking-[0.14em] text-gold">
+              {t.common.historic}
+            </span>
+          </div>
 
-            return (
-              <article
-                key={room.id}
-                className="bg-sand-light/30 border border-sand/60 rounded-sm overflow-hidden shadow-sm hover:border-muted-gold/60 transition-all duration-300"
-              >
-                <div className={`grid grid-cols-1 lg:grid-cols-12 gap-0 ${isReversed ? 'lg:flex-row-reverse' : ''}`}>
-                  
-                  {/* Image Column */}
-                  <div className={`lg:col-span-6 relative bg-sand/20 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
-                    <div className="relative aspect-[16/10] lg:h-full w-full overflow-hidden group">
-                      <img
-                        src={room.image}
-                        alt={language === 'bn' ? room.nameBn : room.nameEn}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                        loading="lazy"
-                      />
-                      
-                      {/* Enlarge Plate Button */}
-                      <button
-                        onClick={() => onOpenLightboxWithImage(room.image, room.nameEn, room.nameBn)}
-                        className="absolute bottom-3 right-3 bg-black/60 hover:bg-black/80 text-warm-ivory text-xs px-3 py-1.5 rounded-sm flex items-center gap-1.5 backdrop-blur-sm transition-colors"
-                        aria-label="View room photograph full screen"
-                      >
-                        <ImageIcon className="w-3.5 h-3.5" />
-                        <span>{language === 'en' ? 'Enlarge Photo' : 'বড় করে দেখুন'}</span>
-                      </button>
-
-                      {/* Category Badge */}
-                      <div className="absolute top-4 left-4 bg-deep-forest/90 backdrop-blur-sm text-sand text-xs px-3 py-1 rounded-sm uppercase tracking-wider font-semibold">
-                        {room.category === 'water-bungalow' && (language === 'bn' ? 'জলকুটির' : 'Water Bungalow')}
-                        {room.category === 'hotel-complex' && (language === 'bn' ? 'হোটেল কমপ্লেক্স' : 'Hotel Complex')}
-                        {room.category === 'family-bungalow' && (language === 'bn' ? 'ফ্যামিলি বাংলো' : 'Family Sanctuary')}
-                        {room.category === 'conference-center' && (language === 'bn' ? 'কনফারেন্স সেন্টার' : 'Conference Center')}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Room Details & Specifications Column */}
-                  <div className={`lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between ${isReversed ? 'lg:order-1' : 'lg:order-2'}`}>
-                    <div>
-                      <h2 className={`text-2xl sm:text-3xl font-display font-medium text-deep-forest mb-2 ${
-                        language === 'bn' ? 'font-bengali-display' : ''
-                      }`}>
-                        {language === 'bn' ? room.nameBn : room.nameEn}
-                      </h2>
-
-                      <p className="text-xs uppercase tracking-wider text-pine-green font-medium mb-4">
-                        {language === 'bn' ? room.taglineBn : room.taglineEn}
-                      </p>
-
-                      <p className="text-sm text-charcoal/80 leading-relaxed font-light mb-6">
-                        {language === 'bn' ? room.descriptionBn : room.descriptionEn}
-                      </p>
-
-                      {/* 4 Core Metric Badges */}
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-3.5 border-y border-sand/40 mb-6 bg-warm-ivory/80 rounded-sm p-3">
-                        <div>
-                          <span className="text-[11px] text-soft-grey flex items-center gap-1 mb-0.5">
-                            <Users className="w-3 h-3 text-pine-green" />
-                            <span>{language === 'en' ? 'Capacity' : 'ধারণক্ষমতা'}</span>
-                          </span>
-                          <span className="text-xs font-semibold text-deep-forest block">
-                            {language === 'bn' ? room.capacityBn : room.capacity}
-                          </span>
-                        </div>
-
-                        <div>
-                          <span className="text-[11px] text-soft-grey flex items-center gap-1 mb-0.5">
-                            <Bed className="w-3 h-3 text-pine-green" />
-                            <span>{language === 'en' ? 'Beds' : 'বেড বিন্যাস'}</span>
-                          </span>
-                          <span className="text-xs font-semibold text-deep-forest block">
-                            {language === 'bn' ? room.bedConfigBn : room.bedConfig}
-                          </span>
-                        </div>
-
-                        <div>
-                          <span className="text-[11px] text-soft-grey flex items-center gap-1 mb-0.5">
-                            <Maximize2 className="w-3 h-3 text-pine-green" />
-                            <span>{language === 'en' ? 'Area' : 'আয়তন'}</span>
-                          </span>
-                          <span className="text-xs font-semibold text-deep-forest block">
-                            {language === 'bn' ? room.sizeBn : room.size}
-                          </span>
-                        </div>
-
-                        <div>
-                          <span className="text-[11px] text-soft-grey flex items-center gap-1 mb-0.5">
-                            <Eye className="w-3 h-3 text-pine-green" />
-                            <span>{language === 'en' ? 'View' : 'ভিউ'}</span>
-                          </span>
-                          <span className="text-xs font-semibold text-deep-forest block">
-                            {language === 'bn' ? room.viewBn : room.view}
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Verified Inclusions */}
-                      <div className="mb-6">
-                        <h4 className="text-xs font-semibold uppercase tracking-wider text-charcoal/90 mb-2.5">
-                          {language === 'en' ? 'Verified Facilities & Inclusions' : 'যাচাইকৃত সুযোগ-সুবিধা'}
-                        </h4>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-charcoal/80">
-                          {room.amenities.map((amenity, aIdx) => (
-                            <div key={aIdx} className="flex items-center gap-2">
-                              <Check className="w-3.5 h-3.5 text-pine-green shrink-0" />
-                              <span>{language === 'bn' ? amenity.bn : amenity.en}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Check-in / Check-out */}
-                      <div className="flex items-center gap-2 text-xs text-charcoal/70 mb-4 bg-sand/30 px-3 py-1.5 rounded">
-                        <Clock className="w-3.5 h-3.5 text-pine-green shrink-0" />
-                        <span>
-                          <strong>{language === 'en' ? 'Schedule:' : 'সময়সূচি:'}</strong> Check-in {room.checkInOut.checkIn} · Check-out {room.checkInOut.checkOut}
+          <div className="mt-7 overflow-x-auto">
+            <table className="w-full min-w-[620px] border-collapse text-left">
+              <thead>
+                <tr className="border-b border-line">
+                  {[pick('Residence', 'আবাসন'), pick('Sleeps', 'ধারণক্ষমতা'), pick('Size', 'আয়তন'), pick('Reference rate', 'নির্দেশক রেট'), ''].map((h) => (
+                    <th key={h} className="py-2.5 pr-4 text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-ink-faint">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {accommodationsData.map((room) => {
+                  const rate = residenceRates[room.id];
+                  const cat = accommodationCategories.find((c) => c.id === room.category);
+                  return (
+                    <tr key={room.id} className="group border-b border-line/70 transition-colors hover:bg-ember-soft/30">
+                      <td className="py-3.5 pr-4">
+                        <span className="block text-[0.84rem] font-semibold text-ink">{pick(room.nameEn, room.nameBn)}</span>
+                        <span className="text-[0.62rem] uppercase tracking-[0.12em] text-ink-faint">
+                          {pick(cat?.nameEn ?? '', cat?.nameBn ?? '')}
                         </span>
-                      </div>
-
-                      {/* Rate Caveat Note */}
-                      <div className="flex items-start gap-2 text-[11px] text-charcoal/70 p-3 bg-warm-ivory border border-sand/40 rounded">
-                        <Info className="w-3.5 h-3.5 text-muted-gold shrink-0 mt-0.5" />
-                        <span>{language === 'bn' ? room.rateNoteBn : room.rateNoteEn}</span>
-                      </div>
-                    </div>
-
-                    {/* Enquiry CTA */}
-                    <div className="pt-6 mt-6 border-t border-sand/30 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                      <div className="text-xs text-soft-grey">
-                        <ShieldCheck className="w-3.5 h-3.5 inline mr-1 text-muted-gold" />
-                        <span>{language === 'en' ? 'Direct reservation desk response' : 'সরাসরি ফ্রন্ট ডেস্ক রেসপন্স'}</span>
-                      </div>
-
-                      <button
-                        onClick={() => onOpenEnquiry(room.id)}
-                        className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-sm bg-deep-forest hover:bg-pine-green text-warm-ivory text-xs font-semibold uppercase tracking-wider transition-colors shadow-sm"
-                      >
-                        <CalendarCheck className="w-3.5 h-3.5" />
-                        <span>{language === 'en' ? 'Enquire for this Residence' : 'এই রুমের জন্য অনুসন্ধান'}</span>
-                      </button>
-                    </div>
-
-                  </div>
-
-                </div>
-              </article>
-            );
-          })}
+                      </td>
+                      <td className="py-3.5 pr-4 text-[0.78rem] text-ink-soft">{pick(room.capacity, room.capacityBn)}</td>
+                      <td className="py-3.5 pr-4 text-[0.78rem] text-ink-soft">{pick(room.size, room.sizeBn)}</td>
+                      <td className="py-3.5 pr-4">
+                        <span className="font-display text-[1rem] text-ember">{rate ? pick(rate.price, rate.priceBn) : '—'}</span>
+                        {rate && <span className="ml-1.5 text-[0.62rem] text-ink-faint">{pick(rate.unit, rate.unitBn)}</span>}
+                      </td>
+                      <td className="py-3.5 text-right">
+                        <button
+                          type="button"
+                          onClick={() => onOpenEnquiry(room.id)}
+                          className="inline-flex items-center gap-1 text-[0.7rem] font-semibold text-ink-soft transition-colors hover:text-ember"
+                        >
+                          {t.common.enquire}
+                          <ArrowUpRight className="h-3 w-3" />
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-5 max-w-3xl text-[0.7rem] leading-relaxed text-ink-faint">{t.stays.priceNote}</p>
         </div>
+      </section>
 
-      </div>
+      {/* Policies */}
+      <section className="mx-auto grid w-full max-w-[1400px] gap-10 px-5 py-16 md:px-8 md:py-20 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <div>
+          <SectionHead eyebrow={t.faq.eyebrow} title={t.nightStay.eyebrow} lede={t.nightStay.lede} />
+          <ul className="mt-6 space-y-2.5">
+            {t.nightStay.terms.map((term) => (
+              <li key={term} className="flex items-start gap-2.5 text-[0.84rem] leading-relaxed text-ink-soft">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ember" aria-hidden />
+                {term}
+              </li>
+            ))}
+          </ul>
+          <MagneticButton
+            className="mt-6"
+            onClick={() => onOpenEnquiry()}
+            icon={<ArrowUpRight className="h-4 w-4" />}
+          >
+            {t.stays.drawer.cta}
+          </MagneticButton>
+        </div>
+        <TrustLedger />
+      </section>
     </div>
   );
 };

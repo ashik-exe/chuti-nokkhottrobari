@@ -66,7 +66,8 @@ export const galleryData: GalleryPhoto[] = [
   },
   {
     id: 'facility-swimming-pool',
-    src: '/images/resort/facility-swimming-pool.jpg',
+    // Source file is a 1900×200 banner strip; an authentic poolside frame stands in.
+    src: '/images/resort/event-poolside-party.jpg',
     category: 'recreation',
     titleEn: 'Hayward Swimming Pool & Jacuzzi',
     titleBn: 'আমেরিকান হেওয়ার্ড সুইমিং পুল ও জাকুজি',

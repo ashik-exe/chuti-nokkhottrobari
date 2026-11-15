@@ -1,11 +1,14 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { translations, type Language } from '../data/content.ts';
+import { copy, type Copy, type Language } from '../data/content.ts';
 
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
   toggleLanguage: () => void;
-  t: typeof translations['en'];
+  /** The full bilingual copy deck for the active language. */
+  t: Copy;
+  /** Pick between an English/Bengali pair coming from the structured data files. */
+  pick: <T>(en: T, bn: T) => T;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -27,7 +30,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved === 'en' || saved === 'bn') return saved;
     } catch {
-      // Ignore local storage error in restricted envs
+      // Ignore local storage error in restricted environments
     }
     return 'bn';
   });
@@ -44,9 +47,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
   };
 
-  const toggleLanguage = () => {
-    setLanguage(language === 'bn' ? 'en' : 'bn');
-  };
+  const toggleLanguage = () => setLanguage(language === 'bn' ? 'en' : 'bn');
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
@@ -54,15 +55,12 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
   }, [language]);
 
-  const value = {
-    language,
-    setLanguage,
-    toggleLanguage,
-    t: translations[language]
-  };
+  const pick = <T,>(en: T, bn: T): T => (language === 'bn' ? bn : en);
 
   return (
-    <LanguageContext.Provider value={value}>
+    <LanguageContext.Provider
+      value={{ language, setLanguage, toggleLanguage, t: copy[language], pick }}
+    >
       {children}
     </LanguageContext.Provider>
   );

@@ -1,156 +1,133 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { LanguageProvider } from './context/LanguageContext.tsx';
+import { ThemeProvider } from './context/ThemeContext.tsx';
+import { useLanguage } from './context/LanguageContext.tsx';
 import { Navbar } from './components/Navbar.tsx';
 import { Footer } from './components/Footer.tsx';
-import { EnquiryModal } from './components/EnquiryModal.tsx';
+import { EnquiryModal, type EnquiryIntent } from './components/EnquiryModal.tsx';
 import { Lightbox } from './components/Lightbox.tsx';
-import { galleryData, type GalleryPhoto } from './data/galleryImages.ts';
+import { galleryData } from './data/galleryImages.ts';
 
-// Pages
 import { Home } from './pages/Home.tsx';
 import { Stay } from './pages/Stay.tsx';
 import { Experiences } from './pages/Experiences.tsx';
 import { Gallery } from './pages/Gallery.tsx';
 import { Visit } from './pages/Visit.tsx';
 
+const PAGES = ['home', 'stay', 'experiences', 'gallery', 'visit'];
+
+const PAGE_TITLES: Record<string, (brand: string, sub: string) => string> = {
+  home: (brand) => `${brand} — Water Bungalows & Day Outs, Rajendrapur`,
+  stay: (brand, sub) => `${sub} · ${brand}`,
+  experiences: (brand, sub) => `${sub} · ${brand}`,
+  gallery: (brand, sub) => `${sub} · ${brand}`,
+  visit: (brand, sub) => `${sub} · ${brand}`,
+};
+
 export const AppContent: React.FC = () => {
-  const [currentPage, setCurrentPage] = useState<string>('home');
-  const [enquiryModalOpen, setEnquiryModalOpen] = useState<boolean>(false);
+  const { t } = useLanguage();
+  const [currentPage, setCurrentPage] = useState<string>(() => {
+    const hash = window.location.hash.replace('#', '').toLowerCase();
+    return PAGES.includes(hash) ? hash : 'home';
+  });
+  const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [preselectedRoomId, setPreselectedRoomId] = useState<string | undefined>(undefined);
-  
-  // Lightbox state
-  const [lightboxPhotos, setLightboxPhotos] = useState<GalleryPhoto[]>(galleryData);
+  const [enquiryIntent, setEnquiryIntent] = useState<EnquiryIntent>('stay');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  // Sync with window.location.hash
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '').toLowerCase();
-      if (['home', 'stay', 'experiences', 'gallery', 'visit'].includes(hash)) {
-        setCurrentPage(hash);
-      }
+      if (PAGES.includes(hash)) setCurrentPage(hash);
     };
-
-    if (window.location.hash) {
-      handleHashChange();
-    }
-
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  const navigateTo = (page: string) => {
+  useEffect(() => {
+    const sub =
+      currentPage === 'stay'
+        ? t.stays.title
+        : currentPage === 'experiences'
+          ? t.experiences.title
+          : currentPage === 'gallery'
+            ? t.nav.gallery
+            : currentPage === 'visit'
+              ? t.location.title
+              : '';
+    document.title = PAGE_TITLES[currentPage]?.(t.nav.brand, sub) ?? t.nav.brand;
+  }, [currentPage, t]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [currentPage]);
+
+  const navigateTo = useCallback((page: string) => {
     setCurrentPage(page);
     window.location.hash = page;
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  }, []);
 
-  const handleOpenEnquiry = (roomId?: string) => {
+  const handleOpenEnquiry = useCallback((roomId?: string) => {
     setPreselectedRoomId(roomId);
-    setEnquiryModalOpen(true);
-  };
+    setEnquiryIntent(roomId ? 'stay' : 'general');
+    setEnquiryOpen(true);
+  }, []);
 
-  const handleCloseEnquiry = () => {
-    setEnquiryModalOpen(false);
+  const handleOpenEnquiryIntent = useCallback((intent: EnquiryIntent) => {
     setPreselectedRoomId(undefined);
-  };
+    setEnquiryIntent(intent);
+    setEnquiryOpen(true);
+  }, []);
 
-  // Open Lightbox with full gallery photo index
-  const handleOpenLightbox = (index: number) => {
-    setLightboxPhotos(galleryData);
-    setLightboxIndex(index);
-  };
-
-  // Open Lightbox with single custom image (e.g. from Stay page)
-  const handleOpenLightboxWithImage = (src: string, titleEn: string, titleBn: string) => {
-    const singlePhoto: GalleryPhoto = {
-      id: 'custom-view',
-      src,
-      category: 'cottages',
-      titleEn,
-      titleBn,
-      captionEn: 'Detailed room and residence photograph from verified resort archive.',
-      captionBn: 'রিসোর্ট অফিশিয়াল রেকর্ড থেকে সংগৃহীত যাচাইকৃত আবাসন আলোকচিত্র।',
-      aspect: 'landscape',
-      verifiedSource: 'Chuti Nokkhottobari Verified Records'
-    };
-    setLightboxPhotos([singlePhoto]);
-    setLightboxIndex(0);
-  };
-
-  const handleCloseLightbox = () => {
-    setLightboxIndex(null);
-  };
+  const handleCloseEnquiry = useCallback(() => {
+    setEnquiryOpen(false);
+    setPreselectedRoomId(undefined);
+  }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-warm-ivory text-charcoal">
-      {/* Global Navigation */}
-      <Navbar
-        currentPage={currentPage}
-        onNavigate={navigateTo}
-        onOpenEnquiry={handleOpenEnquiry}
-      />
+    <div className="flex min-h-screen flex-col bg-paper text-ink">
+      <Navbar currentPage={currentPage} onNavigate={navigateTo} onOpenEnquiry={() => handleOpenEnquiry()} />
 
-      {/* Main Page Content */}
-      <main className="flex-1 w-full">
+      <main className="w-full flex-1">
         {currentPage === 'home' && (
           <Home
             onNavigate={navigateTo}
             onOpenEnquiry={handleOpenEnquiry}
-            onOpenLightbox={handleOpenLightbox}
+            onOpenEnquiryIntent={handleOpenEnquiryIntent}
           />
         )}
-        {currentPage === 'stay' && (
-          <Stay
-            onOpenEnquiry={handleOpenEnquiry}
-            onOpenLightboxWithImage={handleOpenLightboxWithImage}
-          />
-        )}
-        {currentPage === 'experiences' && (
-          <Experiences
-            onOpenEnquiry={handleOpenEnquiry}
-          />
-        )}
-        {currentPage === 'gallery' && (
-          <Gallery
-            onOpenLightbox={handleOpenLightbox}
-          />
-        )}
-        {currentPage === 'visit' && (
-          <Visit />
-        )}
+        {currentPage === 'stay' && <Stay onOpenEnquiry={handleOpenEnquiry} />}
+        {currentPage === 'experiences' && <Experiences onOpenEnquiry={handleOpenEnquiry} />}
+        {currentPage === 'gallery' && <Gallery onOpenLightbox={setLightboxIndex} />}
+        {currentPage === 'visit' && <Visit onOpenEnquiry={handleOpenEnquiry} />}
       </main>
 
-      {/* Global Footer */}
-      <Footer
-        onNavigate={navigateTo}
-        onOpenEnquiry={() => handleOpenEnquiry()}
-      />
+      <Footer onNavigate={navigateTo} onOpenEnquiry={() => handleOpenEnquiry()} />
 
-      {/* Global Enquiry Modal */}
       <EnquiryModal
-        isOpen={enquiryModalOpen}
+        isOpen={enquiryOpen}
         onClose={handleCloseEnquiry}
         preselectedRoomId={preselectedRoomId}
+        intent={enquiryIntent}
       />
 
-      {/* Global Lightbox */}
       <Lightbox
-        photos={lightboxPhotos}
+        photos={galleryData}
         currentIndex={lightboxIndex}
-        onClose={handleCloseLightbox}
-        onNavigate={(idx) => setLightboxIndex(idx)}
+        onClose={() => setLightboxIndex(null)}
+        onNavigate={setLightboxIndex}
       />
     </div>
   );
 };
 
-export const App: React.FC = () => {
-  return (
+export const App: React.FC = () => (
+  <ThemeProvider>
     <LanguageProvider>
       <AppContent />
     </LanguageProvider>
-  );
-};
+  </ThemeProvider>
+);
 
 export default App;
