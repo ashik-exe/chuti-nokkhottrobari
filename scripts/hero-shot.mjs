@@ -3,8 +3,12 @@ import { chromium } from 'playwright';
 const BASE = 'http://localhost:4173';
 const jobs = [
   { w: 1440, h: 900, theme: 'day', lang: 'en' },
+  { w: 1440, h: 900, theme: 'day', lang: 'bn' },
   { w: 1440, h: 900, theme: 'night', lang: 'en' },
+  { w: 1440, h: 900, theme: 'night', lang: 'bn' },
+  { w: 375, h: 812, theme: 'day', lang: 'en' },
   { w: 375, h: 812, theme: 'day', lang: 'bn' },
+  { w: 375, h: 812, theme: 'night', lang: 'en' },
   { w: 375, h: 812, theme: 'night', lang: 'bn' },
 ];
 
@@ -42,7 +46,7 @@ for (const job of jobs) {
 
   const metrics = await page.evaluate(() => {
     const hero = document.querySelector('section');
-    const dock = document.querySelector('section [class*="max-w-[46rem]"]') ?? hero?.lastElementChild;
+    const dock = document.querySelector('.glass-dock') ?? hero?.lastElementChild;
     const hr = hero.getBoundingClientRect();
     const dr = dock ? dock.getBoundingClientRect() : null;
     const h1 = document.querySelector('h1');

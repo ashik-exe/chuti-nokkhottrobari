@@ -28,7 +28,7 @@ export const ThemeToggle: React.FC<{
         aria-label={t.meta.themeAria}
         onClick={toggleTheme}
         className={clsx(
-          'group relative h-9 w-[74px] shrink-0 rounded-full border transition-colors duration-500',
+          'group relative h-9 w-[60px] shrink-0 rounded-full border transition-colors duration-500 ease-silk',
           isNight
             ? 'border-[color:rgba(243,202,134,0.42)] bg-[#131b34]'
             : onDark
@@ -66,9 +66,9 @@ export const ThemeToggle: React.FC<{
         {/* Thumb */}
         <motion.span
           aria-hidden
-          className="absolute top-1 left-1 grid h-7 w-7 place-items-center rounded-full shadow-[0_2px_8px_rgba(20,20,20,.28)]"
+          className="absolute left-1 top-1 grid h-7 w-7 place-items-center rounded-full shadow-[0_2px_8px_rgba(20,20,20,.28)]"
           animate={{
-            x: isNight ? 38 : 0,
+            x: isNight ? 24 : 0,
             backgroundColor: isNight ? '#f3ca86' : '#fffaf0',
           }}
           transition={

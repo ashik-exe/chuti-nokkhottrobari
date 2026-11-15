@@ -20,7 +20,7 @@ await page.goto(`${BASE}#home`, { waitUntil: 'networkidle' });
 check('default lang attribute is bn', (await page.evaluate(() => document.documentElement.lang)) === 'bn');
 
 // --- language toggle
-await page.getByRole('button', { name: /Switch to Bengali|Switch to English/ }).first().click();
+await page.getByRole('group', { name: /Language|ভাষা/ }).getByRole('button', { name: 'English' }).click();
 await page.waitForTimeout(600);
 const langAfter = await page.evaluate(() => document.documentElement.lang);
 check('language toggle switches to en', langAfter === 'en', langAfter);

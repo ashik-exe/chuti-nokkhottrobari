@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowUpRight, Compass, Phone, Quote } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Compass, Phone, Quote } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext.tsx';
 import { useTheme } from '../context/ThemeContext.tsx';
 import { Picture } from '../components/ui/Picture.tsx';
@@ -126,7 +126,12 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onOpenEnquiry, onOpenEnq
         {/* Hero frame: type centred, dock pinned inside the same viewport. */}
         <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-5 pb-5 pt-[82px] md:px-8 md:pb-8 md:pt-[92px]">
           <div className="flex flex-1 items-center py-4 md:py-6">
-            <div className="max-w-[42rem]">
+            <div className="relative max-w-[42rem]">
+              {/* Local pool of shade the copy sits in — never a full-image veil. */}
+              <div
+                aria-hidden
+                className="hero-copy-veil pointer-events-none absolute -left-20 -top-24 -z-10 h-[135%] w-[125%]"
+              />
               <motion.p
                 initial={reduce ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -167,16 +172,31 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onOpenEnquiry, onOpenEnq
               <motion.div
                 initial={reduce ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.5 }}
-                className="mt-9"
+                transition={{ duration: 0.7, delay: 0.48 }}
+                className="mt-8"
               >
-                <MagneticButton
-                  size="lg"
+                {/* Three-second pattern recognition: what is here, how big, how far. */}
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  {t.hero.specs.map((spec, i) => (
+                    <React.Fragment key={spec}>
+                      {i > 0 && <span aria-hidden className="h-3 w-px bg-white/25" />}
+                      <span className="text-[0.72rem] font-medium uppercase tracking-[0.14em] text-[#f1e8d6]/85 [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]">
+                        {spec}
+                      </span>
+                    </React.Fragment>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
                   onClick={() => onNavigate('stay')}
-                  icon={<ArrowUpRight className="h-4 w-4" />}
+                  className="group mt-6 inline-flex items-center gap-2 text-[0.86rem] font-semibold text-[#f7edda] transition-colors duration-300 hover:text-[#e8b86d]"
                 >
-                  {t.hero.ctaStays}
-                </MagneticButton>
+                  <span className="border-b border-white/30 pb-1 transition-colors duration-300 group-hover:border-[#e8b86d]/70">
+                    {t.hero.exploreLink}
+                  </span>
+                  <ArrowDown className="h-3.5 w-3.5 animate-drift" />
+                </button>
               </motion.div>
             </div>
           </div>

@@ -41,7 +41,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenE
   ];
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 60);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -72,7 +72,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenE
     <>
       <header
         className={clsx(
-          'fixed inset-x-0 top-0 z-50 transition-all duration-500',
+          'fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-silk',
           scrolled
             ? 'border-b border-line bg-[color:color-mix(in_srgb,var(--paper)_86%,transparent)] backdrop-blur-xl'
             : overHero
@@ -160,55 +160,56 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenE
 
           {/* ------------------------------------------------------ Utilities */}
           <div className="flex items-center justify-end gap-2">
-            {/* Compact বাং | EN — the active language carries the colour. */}
-            <button
-              type="button"
-              onClick={toggleLanguage}
+            {/* বাং | EN inside a 36px glass pill so both scripts stay sharp. */}
+            <div
+              role="group"
               aria-label={t.meta.switchAria}
               className={clsx(
-                'flex h-8 items-center text-[0.68rem] font-semibold tracking-wide transition-colors duration-500',
-                overHero ? 'text-[#fdf8ee]' : 'text-ink',
+                'flex h-9 items-center rounded-full border p-1 transition-colors duration-500 ease-silk',
+                overHero
+                  ? 'border-white/[0.22] bg-[rgba(11,16,33,0.65)] backdrop-blur-sm'
+                  : 'border-line bg-[color:color-mix(in_srgb,var(--paper-2)_72%,transparent)]',
               )}
             >
-              {(['bn', 'en'] as const).map((lang, i) => (
-                <React.Fragment key={lang}>
-                  {i === 1 && (
-                    <span
-                      aria-hidden
-                      className={clsx(
-                        'mx-1.5 h-3 w-px',
-                        overHero ? 'bg-white/25' : 'bg-line',
-                      )}
-                    />
+              {(['bn', 'en'] as const).map((lang) => (
+                <button
+                  key={lang}
+                  type="button"
+                  onClick={language === lang ? undefined : toggleLanguage}
+                  aria-pressed={language === lang}
+                  aria-label={lang === 'bn' ? 'বাংলা' : 'English'}
+                  className={clsx(
+                    'rounded-full px-2.5 py-1 text-[0.7rem] font-semibold leading-none transition-colors duration-300',
+                    language === lang
+                      ? overHero
+                        ? 'bg-white/[0.16] text-[#fdf8ee]'
+                        : 'bg-[color:color-mix(in_srgb,var(--ink)_10%,transparent)] text-ink'
+                      : overHero
+                        ? 'text-white/60 hover:text-white/90'
+                        : 'text-ink-faint hover:text-ink',
                   )}
-                  <span
-                    className={clsx(
-                      'transition-colors duration-300',
-                      language === lang
-                        ? overHero
-                          ? 'text-[#f3ca86]'
-                          : 'text-ember'
-                        : overHero
-                          ? 'text-[#fdf8ee]/55'
-                          : 'text-ink-faint',
-                    )}
-                  >
-                    {lang === 'bn' ? 'বাং' : 'EN'}
-                  </span>
-                </React.Fragment>
+                >
+                  {lang === 'bn' ? 'বাং' : 'EN'}
+                </button>
               ))}
-            </button>
+            </div>
 
             <ThemeToggle onDark={overHero} className="ml-2" />
 
-            <MagneticButton
-              size="sm"
+            {/* Quiet glass over the photograph; solid only once the header is frosted. */}
+            <button
+              type="button"
               onClick={onOpenEnquiry}
-              className="ml-3 hidden md:inline-flex"
-              icon={<ArrowUpRight className="h-3.5 w-3.5" />}
+              className={clsx(
+                'ml-2 hidden h-9 items-center gap-1.5 rounded-full px-4 text-[0.78rem] font-semibold transition-all duration-500 ease-silk md:inline-flex',
+                overHero
+                  ? 'border border-white/[0.28] bg-white/[0.12] text-[#fdf8ee] backdrop-blur-sm hover:bg-white/[0.2]'
+                  : 'border border-transparent bg-ember text-[color:var(--on-ember)] hover:brightness-105',
+              )}
             >
               {t.nav.reserve}
-            </MagneticButton>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </button>
 
             <button
               type="button"
