@@ -17,7 +17,7 @@ import { Visit } from './pages/Visit.tsx';
 const PAGES = ['home', 'stay', 'experiences', 'gallery', 'visit'];
 
 const PAGE_TITLES: Record<string, (brand: string, sub: string) => string> = {
-  home: (brand) => `${brand} — Water Bungalows & Day Outs, Rajendrapur`,
+  home: (brand, sub) => `${brand} — ${sub}`,
   stay: (brand, sub) => `${sub} · ${brand}`,
   experiences: (brand, sub) => `${sub} · ${brand}`,
   gallery: (brand, sub) => `${sub} · ${brand}`,
@@ -46,7 +46,9 @@ export const AppContent: React.FC = () => {
 
   useEffect(() => {
     const sub =
-      currentPage === 'stay'
+      currentPage === 'home'
+        ? `${t.hero.title} ${t.hero.titleItalic}`
+        : currentPage === 'stay'
         ? t.stays.title
         : currentPage === 'experiences'
           ? t.experiences.title
